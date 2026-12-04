@@ -2,27 +2,32 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Same Brain? Meet people nearby with a 5 question quiz</title>
-<meta name="description" content="Same Brain? matches you with people nearby through a quick five question quiz. If you both want to keep talking, a short private chat opens. No ads, no phone numbers, no photos of strangers.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Same Brain? Mind games with friends and people nearby</title>
+<meta name="description" content="Free mind games you play with friends, people nearby, or anyone. Find out how alike you think, guess each other's answers, and race through quick puzzles. No ads, no sign up.">
+<meta name="robots" content="index">
+<meta name="theme-color" content="#FFC93C">
 <link rel="canonical" href="__SITE_URL__/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Same Brain? Meet people nearby with a 5 question quiz">
-<meta property="og:description" content="Five silly questions, one person nearby. Find out how alike you think, then chat if you both want to.">
+<meta property="og:site_name" content="Same Brain?">
+<meta property="og:title" content="Same Brain? Mind games with friends and people nearby">
+<meta property="og:description" content="Five quick rounds. Do you think alike? Can you read their mind? Who is faster? Free, no sign up.">
 <meta property="og:url" content="__SITE_URL__/">
 <!--GOOGLE_VERIFY-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A0%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* Layout idea: one phone-width column of sticker-like cards on a sunny field; the radar is the loud part. */
+  /* Layout idea: one phone-width column of sticker-like cards on a sunny field; each game has its own accent. */
   --sun: #FFC93C;
   --paper: #FFF8E4;
   --ink: #1D1A3A;
   --coral: #FF5D5D;
   --mint: #2FCFA8;
   --sky: #6C8CFF;
+  --grape: #C77DFF;
   --muted: #5d597a;
   --display: "Bagel Fat One", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
   --body: "Onest", "Segoe UI", system-ui, sans-serif;
@@ -30,52 +35,66 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
-body { background: var(--sun); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45; }
-#app { max-width: 460px; margin: 0 auto; padding: 20px 16px 110px; display: flex; flex-direction: column; gap: 18px; }
-h1, h2, .display { font-family: var(--display); font-weight: 400; line-height: 1.05; margin: 0; text-wrap: balance; }
-h1 { font-size: 56px; letter-spacing: -0.5px; }
-h1 .q { color: var(--coral); display: inline-block; transform: rotate(8deg); }
-h2 { font-size: 22px; }
+body { background: var(--sun); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.45; -webkit-tap-highlight-color: transparent; }
+#app { max-width: 480px; margin: 0 auto; padding: 18px 16px 120px; display: flex; flex-direction: column; gap: 16px; }
+h1, h2, h3, .display { font-family: var(--display); font-weight: 400; line-height: 1.05; margin: 0; text-wrap: balance; }
+h1 { font-size: 54px; letter-spacing: -0.5px; }
+h1 .q, .brand .q { color: var(--coral); display: inline-block; transform: rotate(8deg); }
+h2 { font-size: 23px; }
+h3 { font-size: 19px; }
 p { margin: 0; }
 .muted { color: var(--muted); font-size: 14px; }
+.small { font-size: 13px; }
 .card { background: var(--paper); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 var(--ink); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
 button { font: inherit; color: inherit; cursor: pointer; }
-.btn { font-family: var(--body); font-weight: 800; font-size: 16px; background: var(--coral); color: var(--ink); border: 3px solid var(--ink); border-radius: 14px; padding: 12px 18px; box-shadow: 3px 3px 0 var(--ink); transition: transform .08s, box-shadow .08s; }
+.btn { font-family: var(--body); font-weight: 800; font-size: 16px; background: var(--coral); color: var(--ink); border: 3px solid var(--ink); border-radius: 14px; padding: 12px 18px; box-shadow: 3px 3px 0 var(--ink); transition: transform .08s, box-shadow .08s; text-align: center; }
 .btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
 .btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
 .btn:disabled { background: #d9d3c0; color: var(--muted); cursor: default; transform: none; box-shadow: 3px 3px 0 var(--ink); }
-.btn.mint { background: var(--mint); }
-.btn.sky { background: var(--sky); }
-.btn.plain { background: var(--paper); }
-.btn.small { font-size: 14px; padding: 7px 12px; border-radius: 11px; border-width: 2px; box-shadow: 2px 2px 0 var(--ink); }
+.btn.mint { background: var(--mint); } .btn.sky { background: var(--sky); } .btn.grape { background: var(--grape); } .btn.plain { background: var(--paper); } .btn.sun { background: var(--sun); }
+.btn.sm { font-size: 14px; padding: 7px 12px; border-radius: 11px; border-width: 2px; box-shadow: 2px 2px 0 var(--ink); }
 .btn.wide { width: 100%; }
 .link { background: none; border: 0; padding: 4px; text-decoration: underline; font-size: 14px; color: var(--muted); }
 :focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
 .row { display: flex; align-items: center; gap: 10px; }
-.row.wrap { flex-wrap: wrap; }
+.row.wrap { flex-wrap: wrap; } .row.top { align-items: flex-start; }
 .grow { flex: 1; min-width: 0; }
+.col { display: flex; flex-direction: column; gap: 10px; }
 .blob { --c: var(--sky); flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--c); border: 3px solid var(--ink); display: inline-flex; align-items: center; justify-content: center; font-size: 22px; line-height: 1; position: relative; }
 .blob.big { width: 64px; height: 64px; font-size: 32px; }
+.blob.xl { width: 88px; height: 88px; font-size: 46px; }
 .blob.on::after { content: ""; position: absolute; right: -3px; bottom: -3px; width: 14px; height: 14px; border-radius: 50%; background: var(--mint); border: 3px solid var(--ink); }
 .name { font-weight: 800; overflow-wrap: anywhere; }
-.pts { font-variant-numeric: tabular-nums; font-weight: 800; }
+.num { font-variant-numeric: tabular-nums; font-weight: 800; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { font-weight: 600; font-size: 14px; background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 6px 12px; }
-.chip.on { background: var(--sky); box-shadow: 2px 2px 0 var(--ink); }
-.tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
-.tags span { font-size: 12px; font-weight: 600; background: #fff; border: 1.5px solid var(--ink); border-radius: 999px; padding: 1px 8px; }
-.field { display: flex; flex-direction: column; gap: 6px; }
-.field > label, .label { font-weight: 800; font-size: 15px; }
-input[type=text], input[type=tel] { font: inherit; width: 100%; padding: 11px 12px; border: 3px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); }
+.chip { font-weight: 700; font-size: 14px; background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 6px 12px; }
+.chip.on { background: var(--ink); color: var(--paper); }
+.pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; border: 2px solid var(--ink); border-radius: 999px; padding: 1px 8px; background: #fff; white-space: nowrap; }
+.pill.turn { background: var(--coral); } .pill.res { background: var(--mint); } .pill.wait { background: #fff; } .pill.inv { background: var(--sky); }
 .note { background: #fff; border: 2px dashed var(--ink); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
-
-/* welcome */
+.err { background: #ffe1dc; border: 2px solid var(--coral); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+input[type=text], select { font: inherit; width: 100%; padding: 11px 12px; border: 3px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.label { font-weight: 800; font-size: 15px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
+.check input { width: 22px; height: 22px; accent-color: var(--coral); flex: none; margin: 0; }
 .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; counter-reset: s; }
 .steps li { counter-increment: s; display: flex; gap: 12px; align-items: baseline; }
 .steps li::before { content: counter(s); font-family: var(--display); font-size: 22px; color: var(--coral); width: 18px; flex: none; }
-.check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
-.check input { width: 22px; height: 22px; accent-color: var(--coral); flex: none; margin: 0; }
-.err { background: #ffe1dc; border: 2px solid var(--coral); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+
+/* game tiles */
+.games { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.gtile { --g: var(--coral); text-align: left; background: var(--paper); border: 3px solid var(--ink); border-radius: 16px; box-shadow: 4px 4px 0 var(--ink); padding: 12px; display: flex; flex-direction: column; gap: 6px; min-height: 132px; position: relative; overflow: hidden; }
+.gtile::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 8px; background: var(--g); border-bottom: 3px solid var(--ink); }
+.gtile .ge { font-size: 30px; margin-top: 6px; }
+.gtile .gn { font-family: var(--display); font-size: 19px; line-height: 1.05; }
+.gtile .gb { font-size: 13px; color: var(--muted); line-height: 1.3; }
+.g-same { --g: var(--coral); } .g-guess { --g: var(--grape); } .g-meld { --g: var(--mint); } .g-sprint { --g: var(--sky); }
+
+/* inbox */
+.inbox { display: flex; flex-direction: column; gap: 10px; }
+.irow { display: flex; align-items: center; gap: 10px; background: #fff; border: 2px solid var(--ink); border-radius: 14px; padding: 8px 10px; text-align: left; width: 100%; }
+.irow .ge { font-size: 22px; width: 28px; text-align: center; flex: none; }
 
 /* radar */
 .radar { position: relative; width: 100%; aspect-ratio: 1; border-radius: 50%; background-color: var(--ink); border: 3px solid var(--ink); overflow: hidden;
@@ -85,170 +104,197 @@ input[type=text], input[type=tel] { font: inherit; width: 100%; padding: 11px 12
 .radar .me, .radar .dot { position: absolute; transform: translate(-50%, -50%); }
 .radar .me { left: 50%; top: 50%; width: 52px; height: 52px; font-size: 26px; box-shadow: 0 0 0 6px #ffffff2e; }
 .radar .dot { padding: 0; }
-.radar .dot.busy { opacity: .55; }
-.radar .empty { position: absolute; left: 0; right: 0; bottom: 16%; text-align: center; color: #fff; font-size: 14px; padding: 0 22%; }
+.radar .empty { position: absolute; left: 0; right: 0; bottom: 15%; text-align: center; color: #fff; font-size: 14px; padding: 0 20%; }
 input[type=range] { width: 100%; accent-color: var(--coral); height: 28px; margin: 0; }
-.list { display: flex; flex-direction: column; gap: 12px; }
-.more { display: flex; gap: 8px; padding-left: 54px; }
+
+/* board */
 .board { display: flex; flex-direction: column; gap: 6px; }
 .board .row { padding: 6px 8px; border-radius: 12px; }
 .board .row.me { background: var(--sun); }
-.board .rank { font-family: var(--display); width: 22px; text-align: center; }
+.board .rank { font-family: var(--display); width: 26px; text-align: center; }
 .board .blob { width: 32px; height: 32px; font-size: 16px; border-width: 2px; }
-.sim { font-family: var(--display); font-size: 20px; color: var(--coral); }
 
-/* bottom navigation */
+/* level + badges */
+.bar { height: 14px; border: 3px solid var(--ink); border-radius: 9px; background: #fff; overflow: hidden; }
+.bar b { display: block; height: 100%; background: var(--mint); }
+.badges { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.badge { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; font-size: 11px; font-weight: 700; line-height: 1.15; padding: 6px 2px; border-radius: 12px; border: 2px solid var(--ink); background: #fff; }
+.badge .bi { font-size: 24px; }
+.badge.off { opacity: .35; filter: grayscale(1); border-style: dashed; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stat { background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 8px; text-align: center; }
+.stat b { display: block; font-family: var(--display); font-size: 24px; font-weight: 400; }
+.stat span { font-size: 12px; color: var(--muted); }
+.type { border-radius: 16px; border: 3px solid var(--ink); background: var(--ink); color: var(--paper); padding: 16px; display: flex; gap: 14px; align-items: center; }
+.type .ti { font-size: 44px; }
+.type h3 { font-size: 24px; color: var(--sun); }
+
+/* nav */
 .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; justify-content: center; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); pointer-events: none; }
-.nav div { pointer-events: auto; display: flex; gap: 4px; background: var(--ink); border-radius: 18px; padding: 5px; width: 100%; max-width: 428px; }
-.nav button { flex: 1; background: none; border: 0; color: var(--paper); font-weight: 800; font-size: 14px; padding: 10px 4px; border-radius: 13px; }
+.nav div { pointer-events: auto; display: flex; gap: 4px; background: var(--ink); border-radius: 18px; padding: 5px; width: 100%; max-width: 448px; }
+.nav button { flex: 1; background: none; border: 0; color: var(--paper); font-weight: 800; font-size: 14px; padding: 10px 2px; border-radius: 13px; position: relative; }
 .nav button.on { background: var(--sun); color: var(--ink); }
-.nav .badge { background: var(--coral); color: var(--ink); border-radius: 999px; padding: 0 6px; margin-left: 4px; font-size: 12px; }
+.nav .dotn { position: absolute; top: 4px; right: 10%; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--coral); color: var(--ink); font-size: 11px; line-height: 18px; border: 2px solid var(--ink); }
 
-/* duel */
-.versus { justify-content: space-between; }
-.versus .side { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 42%; text-align: center; font-size: 14px; }
-.versus .vs { font-family: var(--display); font-size: 24px; color: var(--coral); }
+/* sheets + overlays */
+.sheet-bg { position: fixed; inset: 0; background: #1d1a3acc; z-index: 10; display: flex; align-items: flex-end; justify-content: center; }
+.sheet { width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; background: var(--paper); border: 3px solid var(--ink); border-bottom: 0; border-radius: 22px 22px 0 0; padding: 18px 16px calc(22px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; }
+.opt-list { display: flex; flex-direction: column; gap: 10px; }
+.optrow { display: flex; align-items: center; gap: 12px; text-align: left; background: #fff; border: 3px solid var(--ink); border-radius: 14px; padding: 12px; box-shadow: 3px 3px 0 var(--ink); width: 100%; }
+.optrow .oi { font-size: 26px; width: 34px; text-align: center; flex: none; }
+.optrow:disabled { opacity: .5; cursor: default; }
+#play { position: fixed; inset: 0; z-index: 8; background: var(--sun); overflow-y: auto; }
+#play .inner { max-width: 480px; margin: 0 auto; padding: 16px 16px 40px; display: flex; flex-direction: column; gap: 14px; }
+
+/* match */
+.versus { display: flex; justify-content: space-between; align-items: center; }
+.versus .side { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 40%; text-align: center; font-size: 14px; }
+.versus .vs { font-family: var(--display); font-size: 22px; color: var(--coral); text-align: center; }
 .dots { display: flex; gap: 8px; justify-content: center; }
-.dots i { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--ink); background: var(--paper); }
-.dots i.hit { background: var(--mint); }
-.dots i.miss { background: var(--coral); }
+.dots i { width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--ink); background: var(--paper); }
+.dots i.hit { background: var(--mint); } .dots i.miss { background: var(--coral); } .dots i.wait { background: #fff; background-image: repeating-linear-gradient(45deg, #0000 0 3px, #1d1a3a33 3px 5px); }
 .dots i.now { box-shadow: 0 0 0 4px #1d1a3a33; }
 .tbar { height: 12px; border: 3px solid var(--ink); border-radius: 8px; background: var(--paper); overflow: hidden; }
 .tbar b { display: block; height: 100%; width: 100%; background: var(--coral); }
+.kind { font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .qtext { font-family: var(--display); font-size: 28px; line-height: 1.1; text-wrap: balance; }
+.show { font-size: 30px; line-height: 1.35; letter-spacing: 2px; word-break: break-all; text-align: center; background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 10px; }
 .opts { display: flex; flex-direction: column; gap: 10px; }
-.opt { text-align: left; background: var(--paper); border: 3px solid var(--ink); border-radius: 14px; padding: 13px 14px; font-weight: 600; box-shadow: 3px 3px 0 var(--ink); display: flex; align-items: center; gap: 8px; }
-.opt span.t { flex: 1; }
+.opts.grid { display: grid; grid-template-columns: 1fr 1fr; }
+.opts.meld { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.opt { text-align: left; background: #fff; border: 3px solid var(--ink); border-radius: 14px; padding: 13px 14px; font-weight: 700; box-shadow: 3px 3px 0 var(--ink); display: flex; align-items: center; gap: 8px; min-height: 52px; }
+.opts.grid .opt { justify-content: center; text-align: center; font-size: 22px; }
+.opts.grid .opt.bigt { font-size: 36px; }
+.opts.meld .opt { justify-content: center; text-align: center; font-size: 14px; padding: 10px 6px; min-height: 58px; line-height: 1.15; }
+.opt { flex-wrap: wrap; }
+.opt .t { flex: 1 1 55%; }
 .opt.sel { background: var(--sky); }
 .opt.both { background: var(--mint); }
+.opt.right { background: var(--mint); }
+.opt.wrong { background: var(--coral); }
+.opt.dim { opacity: .55; }
 .opt:disabled { cursor: default; color: var(--ink); }
-.opt .tag { font-size: 12px; font-weight: 800; background: var(--ink); color: var(--paper); border-radius: 8px; padding: 2px 7px; white-space: nowrap; }
-.banner { font-family: var(--display); font-size: 22px; text-align: center; padding: 8px; border-radius: 12px; border: 3px solid var(--ink); }
-.banner.hit { background: var(--mint); }
-.banner.miss { background: var(--coral); }
-.pct { font-family: var(--display); font-size: 96px; line-height: .9; text-align: center; color: var(--coral); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; }
+.tag { font-size: 11px; font-weight: 800; background: var(--ink); color: var(--paper); border-radius: 8px; padding: 2px 6px; white-space: nowrap; }
+.banner { font-family: var(--display); font-size: 22px; text-align: center; padding: 8px; border-radius: 12px; border: 3px solid var(--ink); background: #fff; }
+.banner.hit { background: var(--mint); } .banner.miss { background: var(--coral); }
+.pct { font-family: var(--display); font-size: 92px; line-height: .9; text-align: center; color: var(--coral); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; }
 .center { text-align: center; }
+.review { display: flex; flex-direction: column; gap: 8px; }
+.rv { background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 8px 10px; font-size: 14px; display: flex; gap: 10px; align-items: flex-start; }
+.rv .mk { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--ink); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
+.rv .mk.hit { background: var(--mint); } .rv .mk.miss { background: var(--coral); }
 .reacts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .feed { display: flex; flex-direction: column; gap: 6px; }
-.bubble { max-width: 80%; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 14px; font-weight: 600; font-size: 15px; background: #fff; align-self: flex-start; overflow-wrap: anywhere; }
+.bubble { max-width: 80%; padding: 7px 12px; border: 2px solid var(--ink); border-radius: 14px; font-weight: 700; font-size: 15px; background: #fff; align-self: flex-start; }
 .bubble.mine { align-self: flex-end; background: var(--sky); }
+.spinner { width: 56px; height: 56px; border-radius: 50%; border: 6px solid #1d1a3a33; border-top-color: var(--ink); animation: spin 1s linear infinite; margin: 0 auto; }
+.linkbox { display: flex; gap: 8px; align-items: center; background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 8px 10px; font-weight: 700; font-size: 14px; overflow-wrap: anywhere; }
 
-/* chat */
-.clock { font-family: var(--display); font-size: 26px; font-variant-numeric: tabular-nums; }
-.clock.low { color: var(--coral); }
-#feed { min-height: 160px; max-height: 44vh; overflow-y: auto; padding: 4px 2px; }
-.inputrow { display: flex; gap: 8px; }
-.inputrow input { flex: 1; min-width: 0; }
-
-/* overlay + toast */
-.overlay { position: fixed; inset: 0; background: #1d1a3acc; display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
-.overlay .card { width: 100%; max-width: 380px; align-items: center; text-align: center; }
-#toasts { position: fixed; left: 0; right: 0; bottom: 84px; display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 20; pointer-events: none; padding: 0 16px; }
-.toast { background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 12px; font-weight: 600; font-size: 15px; max-width: 420px; border: 2px solid var(--paper); }
-@media (max-width: 380px) { h1 { font-size: 46px; } .qtext { font-size: 24px; } .pct { font-size: 78px; } }
-@media (prefers-reduced-motion: reduce) { .radar .sweep { animation: none; } .btn { transition: none; } }
+#toasts { position: fixed; left: 0; right: 0; bottom: 86px; display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 30; pointer-events: none; padding: 0 16px; }
+.toast { background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 12px; font-weight: 600; font-size: 15px; max-width: 440px; border: 2px solid var(--paper); }
+@media (max-width: 380px) { h1 { font-size: 44px; } .qtext { font-size: 24px; } .pct { font-size: 74px; } .badges { grid-template-columns: repeat(4, 1fr); } .opts.meld { grid-template-columns: 1fr 1fr; } }
+@media (prefers-reduced-motion: reduce) { .radar .sweep, .spinner { animation: none; } .btn { transition: none; } }
 </style>
 </head>
 <body>
 <main id="app">
   <header><h1>Same Brain<span class="q">?</span></h1></header>
-  <p>Meet people nearby through a quick five question quiz. If you both want to keep talking, a short private chat opens.</p>
+  <p>Free mind games with friends, people nearby, or anyone. Do you think alike? Can you read their mind? Who is faster?</p>
 </main>
-<div id="overlay"></div>
+<div id="play" hidden></div>
+<div id="sheet"></div>
 <div id="toasts" aria-live="polite"></div>
 
 <script>
 (function () {
   'use strict';
   var app = document.getElementById('app');
-  var overlayEl = document.getElementById('overlay');
+  var playEl = document.getElementById('play');
+  var sheetEl = document.getElementById('sheet');
   var toastsEl = document.getElementById('toasts');
   var DEMO = /[?&]demo/.test(location.search);
-  var REACT = { gg: '🤝 Good game!', ha: '😂 Hahaha', twin: '👯 Are we twins?!', how: '🤨 How did you pick THAT?', again: '🔁 One more round?', bye: '👋 Bye, neighbour!' };
-  var CHAT_PRESETS = { hi: '👋 Hi there!', lol: '😂 That made me laugh', tell: '🤔 Tell me more', same: '🙌 Same here!', nice: '😊 Nice talking to you' };
-  var INTENT = { friends: 'New friends', dating: 'Dating', playing: 'Just playing' };
+  var LINK = (location.pathname.match(/^\/c\/([A-Za-z0-9]{4,12})$/) || [])[1] || null;
+  var REACT = { gg: '🤝 Good game!', ha: '😂 Hahaha', twin: '👯 Same brain!', how: '🤨 How?!', again: '🔁 Rematch?', wow: '🤯 Big brain' };
+  var GAMES = { same: { name: 'Same Brain', emoji: '🧠' }, guess: { name: 'Guess Me', emoji: '🔮' }, meld: { name: 'Mind Meld', emoji: '🪢' }, sprint: { name: 'Brain Sprint', emoji: '⚡' } };
+  var SCOPE = { nearby: 'Nearby', country: 'My country', global: 'Everyone' };
 
-  var me = null;          // {id, token}
-  var coords = null;      // {lat, lng}
-  var S = null;           // latest state from the server
-  var es = null;
-  var lastHTML = '';
-  var holding = false;    // true while the radius slider is being dragged
-  var openMore = null;    // id of the player row whose block/report buttons are open
-  var clock = { key: '', end: 0, total: 1 };
-  var welcomeError = '';
-  var busyJoin = false;
-  var tab = 'radar';
-  var dailyMode = false;
-  var editProfile = false;
-  var pf = null;          // profile form while it is open
-  var reg = { phone: '', code: '', testCode: null };
-  var chatKey = '', feedHTML = '';
+  var me = null, S = null, es = null, boot = null;
+  var tab = 'play', lastHTML = '', holding = false, welcomeError = '', busy = false;
+  var setupForm = null, editing = false;
+  var boardScope = { xp: 'global', daily: 'friends' }, boards = {};
+  var M = null;              // match on screen: {id, view, phase, pick, t0, revealUntil}
+  var D = null;              // daily brain run
+  var sheet = null;          // open sheet
+  var timer = { end: 0, total: 1 };
 
-  // Demo mode keeps each tab separate, so two tabs on one computer act as two players.
-  function store(k, v) { try { var box = DEMO ? sessionStorage : localStorage; if (v === undefined) return JSON.parse(box.getItem(k)); box.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // Demo mode keeps each tab separate so two tabs act as two players.
+  function store(k, v) { try { var box = DEMO ? sessionStorage : localStorage; if (v === undefined) return JSON.parse(box.getItem(k)); if (v === null) box.removeItem(k); else box.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function blob(p, cls) { return '<span class="blob ' + (cls || '') + '" style="--c:' + esc(p.color) + '">' + esc(p.emoji) + '</span>'; }
-  function tags(p) { return p.interests && p.interests.length ? '<div class="tags">' + p.interests.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : ''; }
-  function about(p) { return [p.intent ? INTENT[p.intent] : '', p.age || ''].filter(Boolean).join(' · '); }
+  function flag(cc) { return cc && cc.length === 2 ? String.fromCodePoint(127397 + cc.charCodeAt(0), 127397 + cc.charCodeAt(1)) : ''; }
+  var regionNames = null;
+  try { regionNames = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) {}
+  function countryName(cc) { try { return regionNames ? regionNames.of(cc) : cc; } catch (e) { return cc; } }
   function toast(text) {
     var d = document.createElement('div'); d.className = 'toast'; d.textContent = text;
     toastsEl.appendChild(d); setTimeout(function () { d.remove(); }, 3800);
   }
+  function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
 
+  // ---------- network ----------
   function post(path, body) {
     return fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, data: j }; }); });
   }
-  // Resolves with the server's reply when the action worked, or null when it did not.
+  function get(path, params) {
+    var q = Object.assign({ id: me.id, token: me.token }, params || {});
+    var s = Object.keys(q).map(function (k) { return k + '=' + encodeURIComponent(q[k]); }).join('&');
+    return fetch(path + '?' + s).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, data: j }; }); });
+  }
+  // Resolves with the reply when it worked, or null after showing the error.
   function act(type, extra) {
     var body = Object.assign({ id: me.id, token: me.token, type: type }, extra || {});
     return post('/api/act', body).then(function (r) {
-      if (r.status === 401) { join(); return null; }
+      if (r.status === 401) { store('sb_player', null); location.reload(); return null; }
       if (!r.ok) { if (r.data && r.data.error) toast(r.data.error); return null; }
       return r.data;
     }).catch(function () { toast('No connection. Check your internet.'); return null; });
   }
 
   // ---------- joining ----------
-  function locate() {
-    return new Promise(function (resolve, reject) {
-      if (DEMO) return resolve({ lat: 33.8938 + (Math.random() - 0.5) * 0.04, lng: 35.5018 + (Math.random() - 0.5) * 0.04 });
-      if (!navigator.geolocation) return reject(new Error('This browser cannot share a location.'));
-      navigator.geolocation.getCurrentPosition(
-        function (pos) { resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }); },
-        function (e) {
-          reject(new Error(e.code === 1
-            ? 'Location is blocked. Allow it for this site in your browser settings, then try again.'
-            : 'Could not get your location. Check that location is switched on, then try again.'));
-        },
-        { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 });
+  function join(extra) {
+    var saved = store('sb_player') || {};
+    return post('/api/join', Object.assign({ id: saved.id, token: saved.token, adult: true }, extra || {})).then(function (r) {
+      if (!r.ok) throw new Error((r.data && r.data.error) || 'Could not start.');
+      me = { id: r.data.id, token: r.data.token };
+      boot = r.data;
+      store('sb_player', me); store('sb_ok', true);
+      connect();
     });
-  }
-  function join() {
-    var saved = me || store('sb_player') || {};
-    return post('/api/join', { id: saved.id, token: saved.token, lat: coords.lat, lng: coords.lng, radius: store('sb_radius') || 10, adult: true })
-      .then(function (r) {
-        if (!r.ok) throw new Error((r.data && r.data.error) || 'Could not join.');
-        me = r.data; store('sb_player', me); connect();
-      });
   }
   function connect() {
     if (es) es.close();
     es = new EventSource('/api/events?id=' + encodeURIComponent(me.id) + '&token=' + encodeURIComponent(me.token));
-    es.addEventListener('state', function (ev) { S = JSON.parse(ev.data); render(); });
+    es.addEventListener('state', function (ev) {
+      var first = !S;
+      S = JSON.parse(ev.data);
+      render();
+      if (first) afterFirstState();
+    });
     es.addEventListener('toast', function (ev) { toast(JSON.parse(ev.data).text); });
-    es.onerror = function () {
-      // The server forgot us (it restarted): join again.
-      if (es && es.readyState === 2) { es = null; setTimeout(function () { join().catch(function () {}); }, 1500); }
-    };
+    es.addEventListener('match', function (ev) { var id = JSON.parse(ev.data).id; if (M && M.id === id) refreshMatch(); });
+    es.addEventListener('go', function (ev) { closeSheet(); openMatch(JSON.parse(ev.data).match); });
+    es.onerror = function () { if (es && es.readyState === 2) { es = null; setTimeout(function () { join().catch(function () {}); }, 2000); } };
   }
-  function start() {
-    if (busyJoin) return;
-    busyJoin = true; welcomeError = ''; renderWelcome();
-    locate().then(function (c) { coords = c; return join(); })
-      .then(function () { store('sb_ok', true); busyJoin = false; })
-      .catch(function (e) { busyJoin = false; welcomeError = e.message; renderWelcome(); });
+  function afterFirstState() {
+    if (LINK && S.me.setup) claimLink();
+    var open = new URLSearchParams(location.search).get('m');
+    if (open) openMatch(open);
+  }
+  function claimLink() {
+    var code = LINK; LINK = null;
+    history.replaceState(null, '', '/' + (DEMO ? '?demo' : ''));
+    act('claim', { code: code }).then(function (r) { if (r && r.match) openMatch(r.match); });
   }
 
   // ---------- welcome ----------
@@ -256,430 +302,715 @@ input[type=range] { width: 100%; accent-color: var(--coral); height: 28px; margi
     var ok = !!store('sb_ok');
     app.innerHTML =
       '<header><h1>Same Brain<span class="q">?</span></h1></header>' +
-      '<p style="font-size:19px;font-weight:600">Five silly questions with someone nearby. If you both want to keep talking, a short chat opens.</p>' +
-      '<div class="card"><ol class="steps">' +
-      '<li><span>You get a funny nickname. No sign up needed to play.</span></li>' +
-      '<li><span>Your radar shows people around you and roughly how far they are.</span></li>' +
-      '<li><span>Play five questions together and see how alike you think.</span></li>' +
-      '<li><span>Both tap Keep talking and a timed private chat opens. Like each other? Add as friends.</span></li>' +
-      '</ol></div>' +
+      (LINK ? '<div class="card" style="background:var(--ink);color:var(--paper)"><h2 style="color:var(--sun)">You have been challenged!</h2><p>Someone sent you a game. Start below and you will go straight to it.</p></div>'
+        : '<p style="font-size:19px;font-weight:600">Free mind games with friends, people nearby, or anyone. Five quick rounds, about a minute.</p>') +
+      '<div class="games">' + ['same', 'guess', 'meld', 'sprint'].map(function (k) {
+        var b = { same: 'Do you two think alike?', guess: 'Can you read their mind?', meld: 'Pick the same word', sprint: 'Who is faster?' }[k];
+        return '<div class="gtile g-' + k + '"><span class="ge">' + GAMES[k].emoji + '</span><span class="gn">' + GAMES[k].name + '</span><span class="gb">' + b + '</span></div>';
+      }).join('') + '</div>' +
       '<div class="card">' +
-      '<label class="check" for="adult"><input type="checkbox" id="adult"' + (ok ? ' checked' : '') + '><span>I am 18 or older, and I will be kind.</span></label>' +
+      '<label class="check" for="adult"><input type="checkbox" id="adult"' + (ok ? ' checked' : '') + '><span>I am 18 or older and I will play fair.</span></label>' +
       (welcomeError ? '<div class="err" role="alert">' + esc(welcomeError) + '</div>' : '') +
-      '<button class="btn wide" id="go"' + (busyJoin ? ' disabled' : '') + '>' + (busyJoin ? 'Finding you…' : 'Find people near me') + '</button>' +
-      '<p class="muted">Your browser will ask for your location. Other people only ever see your nickname and a rough distance, never where you are. No ads. Phone numbers, links and social accounts are blocked in chat.' +
-      (DEMO ? ' <b>Demo mode: using a pretend location in Beirut.</b>' : '') + '</p>' +
+      '<button class="btn wide" id="go"' + (busy ? ' disabled' : '') + '>' + (busy ? 'Starting…' : (LINK ? 'Accept the challenge' : 'Start playing')) + '</button>' +
+      '<p class="muted">No sign up, no ads, no free chat. You only share your location if you turn on the radar, and even then people see a rough distance, never where you are.</p>' +
+      '<details><summary class="muted" style="cursor:pointer">Played before on another phone?</summary><div class="col" style="margin-top:10px">' +
+      '<div class="field"><label class="label" for="rc">Your recovery code</label><input type="text" id="rc" placeholder="SB-XXXX-XXXX" autocomplete="off" autocapitalize="characters"></div>' +
+      '<button class="btn plain" id="restore">Restore my account</button></div></details>' +
       '</div>';
-    document.getElementById('go').onclick = function () {
-      if (!document.getElementById('adult').checked) { welcomeError = 'Tick the box first to confirm you are 18 or older.'; return renderWelcome(); }
-      start();
+    document.getElementById('go').onclick = function () { start(); };
+    document.getElementById('restore').onclick = function () {
+      var code = document.getElementById('rc').value.trim();
+      if (!code) { welcomeError = 'Type your recovery code first.'; return renderWelcome(); }
+      start({ recovery: code });
     };
   }
+  function start(extra) {
+    if (busy) return;
+    if (!document.getElementById('adult').checked) { welcomeError = 'Tick the box first to confirm you are 18 or older.'; return renderWelcome(); }
+    busy = true; welcomeError = ''; renderWelcome();
+    if (extra) store('sb_player', null);
+    join(extra).then(function () { busy = false; }).catch(function (e) { busy = false; welcomeError = e.message; renderWelcome(); });
+  }
 
-  // ---------- profile ----------
-  function profileHTML() {
-    var o = S.options;
-    if (!pf) pf = { age: S.me.age, intent: S.me.intent, interests: (S.me.interests || []).slice(), name: S.me.name };
-    var ready = pf.age && pf.intent && pf.interests.length === 3;
-    var h = '<header><h2 style="font-size:32px">' + (editProfile ? 'Your profile' : 'A little about you') + '</h2></header>' +
-      '<p class="muted">Tap to choose. This is what other people see next to your nickname.</p><section class="card">';
-    if (S.me.registered) h += '<div class="field"><label for="pname">Name shown to others</label><input type="text" id="pname" maxlength="14" autocomplete="off"></div>';
-    h += '<div class="field"><span class="label">Your age</span><div class="chips">' + o.ages.map(function (a) {
-      return '<button class="chip' + (pf.age === a ? ' on' : '') + '" data-pfage="' + esc(a) + '">' + esc(a) + '</button>'; }).join('') + '</div></div>';
-    h += '<div class="field"><span class="label">You are here for</span><div class="chips">' + o.intents.map(function (a) {
-      return '<button class="chip' + (pf.intent === a ? ' on' : '') + '" data-pfintent="' + esc(a) + '">' + esc(INTENT[a]) + '</button>'; }).join('') + '</div>' +
-      '<p class="muted">Suggestions only show people who picked the same thing.</p></div>';
-    h += '<div class="field"><span class="label">Three things you like (' + pf.interests.length + ' of 3)</span><div class="chips">' + o.interests.map(function (a) {
-      return '<button class="chip' + (pf.interests.indexOf(a) >= 0 ? ' on' : '') + '" data-pfint="' + esc(a) + '">' + esc(a) + '</button>'; }).join('') + '</div></div>';
-    h += '<button class="btn wide" data-pfsave="1"' + (ready ? '' : ' disabled') + '>Save</button>' +
-      (editProfile ? '<button class="link" data-pfcancel="1">Cancel</button>' : '') + '</section>';
+  // ---------- profile setup ----------
+  var TZ = { 'Asia/Beirut': 'LB', 'Asia/Amman': 'JO', 'Asia/Gaza': 'PS', 'Asia/Hebron': 'PS', 'Asia/Damascus': 'SY', 'Asia/Baghdad': 'IQ', 'Asia/Riyadh': 'SA',
+    'Asia/Dubai': 'AE', 'Asia/Kuwait': 'KW', 'Asia/Qatar': 'QA', 'Asia/Bahrain': 'BH', 'Asia/Muscat': 'OM', 'Africa/Cairo': 'EG', 'Europe/Istanbul': 'TR',
+    'Europe/London': 'GB', 'Europe/Paris': 'FR', 'Europe/Berlin': 'DE', 'Europe/Madrid': 'ES', 'Europe/Rome': 'IT', 'Asia/Nicosia': 'CY', 'Europe/Athens': 'GR',
+    'America/New_York': 'US', 'America/Chicago': 'US', 'America/Los_Angeles': 'US', 'America/Toronto': 'CA', 'America/Montreal': 'CA', 'America/Sao_Paulo': 'BR', 'Australia/Sydney': 'AU' };
+  var CODES = 'AE AF AL AM AO AR AT AU AZ BA BD BE BG BH BO BR BY CA CH CL CN CO CR CY CZ DE DK DO DZ EC EE EG ES ET FI FR GB GE GH GR GT HK HN HR HU ID IE IL IN IQ IR IS IT JM JO JP KE KR KW KZ LB LK LT LU LV LY MA MD MK MT MX MY NG NL NO NZ OM PA PE PH PK PL PS PT PY QA RO RS RU SA SD SE SG SI SK SN SY TH TN TR TW TZ UA UG US UY UZ VE VN YE ZA'.split(' ');
+  function guessCountry() {
+    if (S.me.country) return S.me.country;
+    if (boot && boot.country) return boot.country;
+    try { var tz = Intl.DateTimeFormat().resolvedOptions().timeZone; if (TZ[tz]) return TZ[tz]; } catch (e) {}
+    var m = (navigator.language || '').match(/-([A-Z]{2})$/i);
+    return m && CODES.indexOf(m[1].toUpperCase()) >= 0 ? m[1].toUpperCase() : '';
+  }
+  function setupHTML() {
+    if (!setupForm) setupForm = { names: (boot && boot.names) || [S.me.name], name: editing ? S.me.name : null, emoji: S.me.emoji, color: S.me.color, country: guessCountry() };
+    var f = setupForm;
+    if (editing && f.names.indexOf(S.me.name) < 0) f.names = [S.me.name].concat(f.names).slice(0, 3);
+    var emojis = (boot && boot.emojis) || ['🦉', '🐧', '🦊', '🐼', '🐙', '🦦', '🐨', '🦥', '🦩', '🦔', '🐸', '🐯', '🦁', '🐢', '🦄', '🐝', '🌵', '🥑', '🧆', '🍩', '🚀', '⭐', '🌈', '🎈'];
+    var colors = (boot && boot.colors) || ['#FF5D5D', '#2FCFA8', '#6C8CFF', '#FF9F1C', '#C77DFF', '#FF7AB6'];
+    var sorted = CODES.slice().sort(function (a, b) { return countryName(a).localeCompare(countryName(b)); });
+    var h = '<header class="row"><h2 class="grow" style="font-size:32px">' + (editing ? 'Edit your player' : 'Make your player') + '</h2>' + blob({ emoji: f.emoji, color: f.color }, 'big') + '</header>' +
+      '<section class="card"><div class="field"><span class="label">Your name</span><div class="chips">' +
+      f.names.map(function (n) { return '<button class="chip' + (f.name === n ? ' on' : '') + '" data-sname="' + esc(n) + '">' + esc(n) + '</button>'; }).join('') +
+      '<button class="chip" data-reroll="1">🎲 More names</button></div><p class="muted">Names are made up so nobody shares their real one.</p></div>' +
+      '<div class="field"><span class="label">Avatar</span><div class="chips">' + emojis.map(function (e) {
+        return '<button class="chip' + (f.emoji === e ? ' on' : '') + '" style="font-size:20px;padding:4px 9px" data-semoji="' + e + '" aria-label="Avatar ' + e + '">' + e + '</button>'; }).join('') + '</div></div>' +
+      '<div class="field"><span class="label">Colour</span><div class="chips">' + colors.map(function (c) {
+        return '<button class="chip' + (f.color === c ? ' on' : '') + '" data-scolor="' + c + '" aria-label="Colour" style="width:38px;height:38px;padding:0;background:' + c + ';' + (f.color === c ? 'box-shadow:0 0 0 3px var(--ink)' : '') + '"></button>'; }).join('') + '</div></div>' +
+      '<div class="field"><label class="label" for="country">Country</label><select id="country"><option value="">Prefer not to say</option>' +
+      sorted.map(function (c) { return '<option value="' + c + '"' + (f.country === c ? ' selected' : '') + '>' + flag(c) + ' ' + esc(countryName(c)) + '</option>'; }).join('') +
+      '</select><p class="muted">Used for "My country" games and leaderboards.</p></div>' +
+      '<button class="btn wide" data-ssave="1"' + (f.name ? '' : ' disabled') + '>' + (editing ? 'Save' : (LINK ? 'Save and play' : 'Let\'s play')) + '</button>' +
+      (editing ? '<button class="link" data-scancel="1">Cancel</button>' : '') + '</section>';
     return h;
   }
 
   // ---------- tabs ----------
+  function counts() {
+    var turn = 0, res = 0;
+    (S.matches || []).forEach(function (m) { if (m.state === 'invited' || m.state === 'playing' || m.state === 'start') turn++; if (m.state === 'result') res++; });
+    return { play: turn + res, friends: S.incoming.length, daily: S.daily.done ? 0 : 1 };
+  }
   function navHTML() {
-    var t = [['radar', 'Radar'], ['matches', 'Matches'], ['friends', 'Friends'], ['me', 'Me']];
+    var c = counts();
+    var t = [['play', 'Play', c.play], ['friends', 'Friends', c.friends], ['daily', 'Daily', c.daily], ['me', 'Me', 0]];
     return '<nav class="nav" aria-label="Sections"><div>' + t.map(function (x) {
-      var badge = x[0] === 'matches' && S.waves.length ? '<span class="badge">' + S.waves.length + '</span>' : '';
-      return '<button class="' + (tab === x[0] ? 'on' : '') + '" data-tab="' + x[0] + '">' + x[1] + badge + '</button>';
+      return '<button class="' + (tab === x[0] ? 'on' : '') + '" data-tab="' + x[0] + '">' + x[1] + (x[2] ? '<span class="dotn">' + x[2] + '</span>' : '') + '</button>';
     }).join('') + '</div></nav>';
   }
   function headerHTML() {
     var m = S.me;
-    return '<header class="row"><h2 class="grow" style="font-size:28px">Same Brain<span style="color:var(--coral)">?</span></h2>' +
-      blob(m) + '<div><div class="name">' + esc(m.name) + '</div><div class="muted pts">' + m.points + ' pts</div></div></header>';
+    return '<header class="row"><h2 class="grow brand" style="font-size:27px">Same Brain<span class="q">?</span></h2>' +
+      (m.streak ? '<span class="pill" title="Days in a row">🔥 ' + m.streak + '</span>' : '') +
+      '<span class="pill" title="Level">Lv ' + m.level + '</span>' + blob(m) + '</header>';
   }
-  function challengeBtn(p) {
-    if (S.outgoing && S.outgoing.id === p.id) return '<button class="btn small plain" data-cancel="1">Waiting… cancel</button>';
-    if (p.busy) return '<button class="btn small" disabled>Busy</button>';
-    return '<button class="btn small" data-ch="' + esc(p.id) + '"' + (S.outgoing ? ' disabled' : '') + '>Play</button>';
+  function gameTiles(attr) {
+    return '<div class="games">' + ['same', 'guess', 'meld', 'sprint'].map(function (k) {
+      return '<button class="gtile g-' + k + '" ' + attr + '="' + k + '"><span class="ge">' + GAMES[k].emoji + '</span><span class="gn">' + GAMES[k].name + '</span><span class="gb">' + esc(S.games[k].blurb) + '</span></button>';
+    }).join('') + '</div>';
+  }
+  function inboxRow(m) {
+    var o = m.opp, g = GAMES[m.game];
+    var pill = { start: ['turn', 'Your turn'], invited: ['inv', 'Challenge'], playing: ['turn', 'Your turn'], waiting: ['wait', o ? 'Their turn' : 'Link not opened yet'], result: ['res', 'Result!'], done: ['wait', 'Done'], declined: ['wait', 'Passed'] }[m.state];
+    var sub = m.state === 'done' || m.state === 'result' ? (m.score ? scoreText(m) : '') : (m.state === 'waiting' && o ? esc(o.name) + ' is on round ' + Math.min(m.theirs + 1, 5) + ' of 5' : g.name);
+    return '<button class="irow" data-open="' + esc(m.id) + '"><span class="ge">' + g.emoji + '</span>' + (o ? blob(o, m.oppOnline ? 'on' : '') : '<span class="blob" style="--c:#fff">🔗</span>') +
+      '<span class="grow"><span class="name">' + (o ? esc(o.name) : 'Your challenge link') + '</span><br><span class="muted small">' + sub + '</span></span><span class="pill ' + pill[0] + '">' + pill[1] + '</span></button>';
+  }
+  function scoreText(m) {
+    var g = m.game;
+    if (g === 'same' || g === 'meld') return m.score[0] * 20 + '% same';
+    return m.score[0] + ' – ' + m.score[1] + ' · ' + ({ win: 'You won', lose: 'You lost', tie: 'Tie' }[m.outcome]);
   }
 
-  function radarTab() {
-    var m = S.me, n = S.nearby, h = '';
-    h += '<section class="card"><div class="radar"><div class="sweep"></div>';
+  function playTab() {
+    var h = '';
+    var active = S.matches.filter(function (m) { return m.state !== 'done' && m.state !== 'declined'; });
+    var done = S.matches.filter(function (m) { return m.state === 'done'; }).slice(0, 5);
+    if (S.queue) {
+      h += '<section class="card center"><div class="spinner"></div><h2>Finding a ' + GAMES[S.queue.game].name + ' player</h2><p class="muted">' + SCOPE[S.queue.scope] + '. If nobody is free in a few seconds, a bot plays you.</p>' +
+        '<button class="btn plain" data-unqueue="1">Stop looking</button></section>';
+    }
+    if (active.length) h += '<section class="card"><h2>Your games</h2><div class="inbox">' + active.map(inboxRow).join('') + '</div></section>';
+    h += '<section class="card"><h2>Pick a game</h2>' + gameTiles('data-pickgame') + '</section>';
+    h += radarCard();
+    if (done.length) h += '<section class="card"><h3>Recent results</h3><div class="inbox">' + done.map(inboxRow).join('') + '</div></section>';
+    return h;
+  }
+
+  function radarCard() {
+    var m = S.me, n = S.nearby, h = '<section class="card"><div class="row"><h2 class="grow">Radar</h2>' + (m.hasLoc ? '<button class="link" data-locoff="1">Turn off</button>' : '') + '</div>';
+    if (!m.hasLoc) {
+      return h + '<p>See who is playing around you right now and challenge them.</p><button class="btn sky wide" data-locon="1">Turn on radar</button>' +
+        '<p class="muted">Your browser will ask for your location. Others only see a rough distance, never where you are.</p></section>';
+    }
+    h += '<div class="radar"><div class="sweep"></div>';
     n.forEach(function (p) {
       var r = [14, 24, 34, 43][p.ring - 1], a = p.angle * Math.PI / 180;
-      h += '<button class="blob dot' + (p.busy ? ' busy' : '') + '" data-ch="' + esc(p.id) + '" title="' + esc(p.name) + ', ' + esc(p.dist) + '" aria-label="Play with ' + esc(p.name) + '" style="--c:' + esc(p.color) +
+      h += '<button class="blob dot" data-challenge="' + esc(p.id) + '" title="' + esc(p.name + ', ' + p.dist) + '" aria-label="Challenge ' + esc(p.name) + '" style="--c:' + esc(p.color) +
         ';left:' + (50 + Math.cos(a) * r).toFixed(1) + '%;top:' + (50 + Math.sin(a) * r).toFixed(1) + '%">' + esc(p.emoji) + '</button>';
     });
     h += blob(m, 'me');
-    if (!n.length) h += '<div class="empty">Nobody in range yet. Widen your radius or warm up against a bot.</div>';
-    h += '</div>' +
-      '<div><div class="row"><label for="radius" class="grow name">Radius</label><span class="pts" id="rlabel">' + m.radius + ' km</span></div>' +
-      '<input type="range" id="radius" min="1" max="50" step="1" value="' + m.radius + '">' +
-      '<p class="muted">' + n.length + (n.length === 1 ? ' person' : ' people') + ' online in range. People only see you if you are inside their radius too.</p></div></section>';
-
-    h += '<section class="card"><h2>Online nearby</h2><div class="list">';
-    if (!n.length) h += '<p class="muted">Quiet around here. Send the link to someone nearby, or practise now.</p>';
-    n.forEach(function (p) {
-      h += '<div class="row">' + blob(p) + '<div class="grow"><div class="name">' + esc(p.name) + '</div><div class="muted">' + esc([p.dist, about(p)].filter(Boolean).join(' · ')) + '</div></div>' +
-        challengeBtn(p) + '<button class="link" data-more="' + esc(p.id) + '" aria-label="More options for ' + esc(p.name) + '">⋯</button></div>';
-      if (openMore === p.id) {
-        h += '<div class="more"><button class="btn small plain" data-block="' + esc(p.id) + '">Block</button><button class="btn small plain" data-report="' + esc(p.id) + '">Report and block</button></div>';
-      }
-    });
-    h += '</div><button class="btn sky wide" data-bot="1">Practise against a bot</button>' +
-      '<p class="muted">Bot rounds are for fun and do not count on the leaderboard.</p></section>';
-
-    h += '<section class="card"><h2>Top brains within ' + m.radius + ' km</h2><div class="board">';
-    S.board.forEach(function (b, i) {
-      h += '<div class="row' + (b.me ? ' me' : '') + '"><span class="rank">' + (i + 1) + '</span>' + blob(b) +
-        '<span class="grow name">' + esc(b.name) + (b.me ? ' (you)' : '') + '</span><span class="pts">' + b.points + '</span></div>';
-    });
-    h += '</div><p class="muted">A finished game gives both players 10 points, plus 10 for every matching answer.</p></section>';
-    return h;
-  }
-
-  function matchesTab() {
-    var h = '<section class="card"><h2>Today\'s five</h2>';
-    if (S.me.dailyDone) h += '<p>Done for today. Five new questions arrive tomorrow.</p>';
-    else h += '<p>Answer five questions on your own. Your answers are how we find people nearby who think like you, even when they are offline.</p><button class="btn wide" data-daily="1">Answer today\'s five</button>';
-    h += '</section>';
-
-    if (S.waves.length) {
-      h += '<section class="card"><h2>Waved at you</h2><div class="list">';
-      S.waves.forEach(function (p) {
-        h += '<div class="row">' + blob(p, p.online ? 'on' : '') + '<div class="grow"><div class="name">' + esc(p.name) + '</div><div class="muted">' +
-          esc([p.sim !== null ? p.sim + '% same brain' : '', about(p), p.online ? 'online' : 'offline'].filter(Boolean).join(' · ')) + '</div></div>' +
-          (p.online ? challengeBtn(p) : '') + '<button class="link" data-unwave="' + esc(p.id) + '">Dismiss</button></div>';
-      });
-      h += '</div><p class="muted">Play a game together when you are both online. A chat can open after the game.</p></section>';
+    if (!n.length) h += '<div class="empty">Nobody online in range. Widen the radius, or play someone in your country.</div>';
+    h += '</div><div><div class="row"><label for="radius" class="grow name">Radius</label><span class="num" id="rlabel">' + m.radius + ' km</span></div>' +
+      '<input type="range" id="radius" min="1" max="100" step="1" value="' + m.radius + '"></div>';
+    if (n.length) {
+      h += '<div class="col">' + n.map(function (p) {
+        return '<div class="row">' + blob(p, 'on') + '<div class="grow"><div class="name">' + esc(p.name) + (p.friend ? ' <span class="pill">Friend</span>' : '') + '</div><div class="muted small">' + esc(p.dist) + ' · Lv ' + p.level + '</div></div>' +
+          '<button class="btn sm" data-challenge="' + esc(p.id) + '">Play</button></div>';
+      }).join('') + '</div>';
     }
-
-    h += '<section class="card"><h2>People nearby who think like you</h2><div class="list">';
-    if (!S.like.length) h += '<p class="muted">Nobody to suggest yet. Answer today\'s five and play a few games: suggestions need at least three questions you have both answered. Only people here for ' + esc((INTENT[S.me.intent] || '').toLowerCase()) + ' are shown.</p>';
-    S.like.forEach(function (p) {
-      h += '<div class="row">' + blob(p, p.online ? 'on' : '') + '<div class="grow"><div class="name">' + esc(p.name) + '</div><div class="muted">' +
-        esc([p.dist, p.age || '', p.online ? 'online' : 'offline'].filter(Boolean).join(' · ')) + '</div>' + tags(p) + '</div>' +
-        '<div style="text-align:right"><div class="sim">' + p.sim + '%</div>' +
-        (p.online ? challengeBtn(p) : '<button class="btn small sky" data-wave="' + esc(p.id) + '"' + (p.waved ? ' disabled' : '') + '>' + (p.waved ? 'Waved' : 'Wave') + '</button>') + '</div></div>';
-    });
-    h += '</div></section>';
-    return h;
+    return h + '</section>';
   }
 
   function friendsTab() {
-    var m = S.me, cap = m.friendCap === null ? 'no limit' : m.friendCount + ' of ' + m.friendCap;
-    var h = '<section class="card"><div class="row"><h2 class="grow">Friends</h2><span class="pts">' + esc(cap) + '</span></div><div class="list">';
-    if (!S.friends.length) h += '<p class="muted">No friends yet. Play a game, tap Keep talking, and add each other when the chat ends.</p>';
+    var h = '';
+    if (S.incoming.length) {
+      h += '<section class="card"><h2>Friend requests</h2><div class="col">' + S.incoming.map(function (p) {
+        return '<div class="row">' + blob(p) + '<div class="grow"><div class="name">' + esc(p.name) + '</div><div class="muted small">Lv ' + p.level + '</div></div>' +
+          '<button class="btn sm mint" data-befriend="' + esc(p.id) + '">Accept</button><button class="link" data-ignore="' + esc(p.id) + '">Ignore</button></div>';
+      }).join('') + '</div></section>';
+    }
+    h += '<section class="card"><div class="row"><h2 class="grow">Friends</h2><span class="num">' + S.friends.length + '</span></div><div class="col">';
+    if (!S.friends.length) h += '<p class="muted">No friends yet. After any game, tap Add friend. If they add you too, you can challenge each other any time.</p>';
     S.friends.forEach(function (p) {
-      var waiting = S.outgoing && S.outgoing.id === p.id;
-      h += '<div class="row">' + blob(p, p.online ? 'on' : '') + '<div class="grow"><div class="name">' + esc(p.name) + '</div><div class="muted">' + (p.online ? (p.busy ? 'Busy' : 'Online') : 'Offline') + '</div></div>' +
-        (waiting ? '<button class="btn small plain" data-cancel="1">Waiting… cancel</button>'
-          : '<button class="btn small mint" data-chatreq="' + esc(p.id) + '"' + (p.online && !p.busy && !S.outgoing ? '' : ' disabled') + '>Chat</button>') +
-        '<button class="link" data-more="' + esc(p.id) + '" aria-label="More options for ' + esc(p.name) + '">⋯</button></div>';
-      if (openMore === p.id) {
-        h += '<div class="more"><button class="btn small plain" data-unfriend="' + esc(p.id) + '">Remove friend</button><button class="btn small plain" data-report="' + esc(p.id) + '">Report and block</button></div>';
-      }
+      h += '<div class="row">' + blob(p, p.online ? 'on' : '') + '<div class="grow"><div class="name">' + esc(p.name) + '</div><div class="muted small">Lv ' + p.level + (p.streak ? ' · 🔥 ' + p.streak : '') + (p.online ? ' · online' : '') + '</div></div>' +
+        '<button class="btn sm" data-challenge="' + esc(p.id) + '">Play</button><button class="link" data-fmenu="' + esc(p.id) + '" aria-label="More options for ' + esc(p.name) + '">⋯</button></div>';
     });
-    h += '</div><p class="muted">Chats with friends have no time limit. Your plan sets how many friends you can keep.</p></section>';
+    h += '</div></section>';
+    h += '<section class="card"><h2>Bring a friend</h2><p>Send a challenge link. They play in their browser, no app or sign up, and you can add each other after.</p>' +
+      '<button class="btn grape wide" data-linkpick="1">Send a challenge link</button></section>';
     return h;
   }
 
-  function planLine(p) {
-    return (p.chatMs === null ? 'Unlimited chat with new matches' : Math.round(p.chatMs / 60000) + ' minute chats with new matches') + ' · ' +
-      (p.friends === null ? 'unlimited friends' : p.friends + (p.friends === 1 ? ' friend' : ' friends'));
+  function dailyTab() {
+    var d = S.daily, h = '<section class="card" style="background:var(--ink);color:var(--paper)"><div class="row"><span style="font-size:40px">📅</span><div class="grow"><h2 style="color:var(--sun)">Daily Brain</h2>' +
+      '<p class="small">Five puzzles, same for everyone today. One try.</p></div></div>';
+    if (d.done) h += '<p style="font-size:20px"><b>You scored ' + d.mine.score + ' of 5</b> in ' + (d.mine.ms / 1000).toFixed(1) + ' seconds.</p><button class="btn sun wide" data-dailyreview="1">See your answers</button>';
+    else h += '<button class="btn sun wide" data-dailystart="1">Play today\'s five</button>';
+    h += '<p class="small" style="opacity:.8">' + plural(d.players, 'player') + ' so far today. New puzzles at midnight (UTC).</p></section>';
+    h += '<section class="card"><div class="row"><span style="font-size:34px">🔥</span><div class="grow"><h2>' + plural(S.me.streak, 'day') + ' in a row</h2><p class="muted">' +
+      (S.me.playedToday ? 'You played today. Come back tomorrow to keep it going.' : 'Play any game or the Daily Brain today to ' + (S.me.streak ? 'keep your streak.' : 'start a streak.')) + '</p></div></div></section>';
+    h += boardCard('daily', 'Today\'s leaderboard');
+    return h;
   }
+
+  function boardCard(kind, title) {
+    var scope = boardScope[kind], b = boards[kind + scope];
+    var scopes = kind === 'daily' ? ['friends', 'country', 'global'] : ['friends', 'nearby', 'country', 'global'];
+    var label = { friends: 'Friends', nearby: 'Nearby', country: 'Country', global: 'World' };
+    var h = '<section class="card"><h2>' + title + '</h2><div class="chips">' + scopes.map(function (s) {
+      return '<button class="chip' + (s === scope ? ' on' : '') + '" data-board="' + kind + ':' + s + '">' + label[s] + '</button>'; }).join('') + '</div><div class="board">';
+    if (!b) { loadBoard(kind, scope); h += '<p class="muted">Loading…</p>'; }
+    else if (!b.rows.length || (b.rows.length === 1 && b.rows[0].me && kind === 'daily' && !S.daily.done)) h += '<p class="muted">' + (scope === 'nearby' && !S.me.hasLoc ? 'Turn on the radar to see people nearby.' : 'Nobody here yet.') + '</p>';
+    else b.rows.forEach(function (r) {
+      h += '<div class="row' + (r.me ? ' me' : '') + '"><span class="rank">' + r.rank + '</span>' + blob(r) + '<span class="grow name">' + esc(r.name) + (r.me ? ' (you)' : '') + ' ' + flag(r.country) + '</span>' +
+        '<span class="num">' + (kind === 'daily' ? r.value + '/5 · ' + (r.ms / 1000).toFixed(1) + 's' : r.value + ' xp') + '</span></div>';
+    });
+    return h + '</div></section>';
+  }
+  var boardLoading = {};
+  function loadBoard(kind, scope) {
+    var key = kind + scope;
+    if (boardLoading[key]) return;
+    boardLoading[key] = true;
+    get('/api/board', { kind: kind, scope: scope }).then(function (r) { boardLoading[key] = false; if (r.ok) { boards[key] = r.data; render(); } });
+  }
+  setInterval(function () { boards = {}; if (S && (tab === 'daily' || tab === 'me')) render(); }, 60000);
+
   function meTab() {
-    var m = S.me, h = '';
-    h += '<section class="card"><div class="row">' + blob(m, 'big') + '<div class="grow"><div class="name" style="font-size:20px">' + esc(m.name) + '</div><div class="muted">' + esc(about(m)) + '</div>' + tags(m) + '</div></div>' +
-      '<button class="btn plain small" data-editprofile="1" style="align-self:flex-start">Edit profile</button></section>';
-
-    h += '<section class="card"><h2>Your account</h2>';
-    if (m.registered) h += '<p><b>Phone verified.</b> You can type your own messages and choose your name.</p>';
-    else {
-      h += '<p>Verify your phone to type your own messages in chats and pick your own name. Without it you can still play and send ready-made messages.</p>';
-      if (reg.testCode === null) {
-        h += '<div class="field"><label for="phone">Mobile number with country code</label><input type="tel" id="phone" placeholder="+961 …" autocomplete="tel"></div>' +
-          '<button class="btn wide" data-regstart="1">Send me a code</button>';
-      } else {
-        h += '<div class="note"><b>Test mode.</b> No SMS is sent yet. Your code is <b>' + esc(reg.testCode) + '</b>.</div>' +
-          '<div class="field"><label for="code">Code</label><input type="tel" id="code" maxlength="4" autocomplete="one-time-code"></div>' +
-          '<button class="btn wide" data-regverify="1">Verify</button><button class="link" data-regreset="1">Use another number</button>';
-      }
-      h += '<p class="muted">Your number is never shown to anyone. Only a scrambled fingerprint of it is kept, to stop duplicate accounts.</p>';
-    }
+    var m = S.me, t = m.type, st = m.stats;
+    var pct = Math.round((m.xp - m.thisLevelXp) / Math.max(1, m.nextLevelXp - m.thisLevelXp) * 100);
+    var played = st.games.same + st.games.guess + st.games.meld + st.games.sprint;
+    var h = '<section class="card"><div class="row">' + blob(m, 'xl') + '<div class="grow"><div class="name" style="font-size:22px">' + esc(m.name) + '</div><div class="muted">' + (m.country ? flag(m.country) + ' ' + esc(countryName(m.country)) : 'No country set') + '</div></div></div>' +
+      '<div><div class="row"><span class="grow name">Level ' + m.level + '</span><span class="num muted small">' + m.xp + ' / ' + m.nextLevelXp + ' xp</span></div><div class="bar"><b style="width:' + pct + '%"></b></div></div>' +
+      '<div class="stats"><div class="stat"><b>' + played + '</b><span>Games</span></div><div class="stat"><b>' + st.wins + '</b><span>Wins</span></div><div class="stat"><b>' + m.streak + '</b><span>Day streak</span></div></div>' +
+      '<button class="btn plain sm" data-edit="1" style="align-self:flex-start">Edit player</button></section>';
+    h += '<section class="card"><h2>Your brain type</h2>';
+    if (t.key) h += '<div class="type"><span class="ti">' + t.icon + '</span><div><h3>' + esc(t.name) + '</h3><p class="small">' + esc(t.text) + '</p></div></div><button class="btn grape wide" data-sharecard="1">Share my brain card</button>';
+    else h += '<p>Play ' + plural(t.need, 'more game') + ' to reveal your brain type, then share it.</p>';
     h += '</section>';
+    h += '<section class="card"><h2>Badges</h2><div class="badges">' + Object.keys(S.badgeInfo).map(function (k) {
+      var b = S.badgeInfo[k], on = m.badges.indexOf(k) >= 0;
+      return '<button class="badge' + (on ? '' : ' off') + '" data-badge="' + k + '" title="' + esc(b[2]) + '"><span class="bi">' + b[0] + '</span>' + esc(b[1]) + '</button>';
+    }).join('') + '</div><p class="muted">Tap a badge to see how to earn it.</p></section>';
+    h += boardCard('xp', 'Top brains');
+    h += '<section class="card"><h2>Keep your account</h2><p>Your games live on this phone. To continue on another phone, use this code on the start screen. Keep it private.</p>' +
+      '<div class="linkbox"><span class="grow num" style="font-size:18px;letter-spacing:1px">' + esc(m.recovery) + '</span><button class="btn sm plain" data-copy="' + esc(m.recovery) + '">Copy</button></div></section>';
+    return h;
+  }
 
-    h += '<section class="card"><h2>Plans</h2><div class="note"><b>Test mode.</b> Payment is not connected. Switching is free so you can try each plan.</div><div class="list">';
-    S.plans.forEach(function (p) {
-      var cur = m.plan === p.key;
-      h += '<div class="row"><div class="grow"><div class="name">' + esc(p.label) + (p.price ? ' · $' + p.price + ' a month' : '') + '</div><div class="muted">' + esc(planLine(p)) + '</div></div>' +
-        '<button class="btn small' + (cur ? '' : ' mint') + '" data-plan="' + esc(p.key) + '"' + (cur || !m.registered ? ' disabled' : '') + '>' + (cur ? 'Current' : 'Switch') + '</button></div>';
+  // ---------- sheets ----------
+  function openSheet(s) { sheet = s; renderSheet(); }
+  function closeSheet() { sheet = null; sheetEl.innerHTML = ''; }
+  function renderSheet() {
+    if (!sheet) { sheetEl.innerHTML = ''; return; }
+    var h = '';
+    if (sheet.kind === 'who') { // pick an opponent for a game
+      var g = sheet.game;
+      h += '<div class="row"><span style="font-size:34px">' + GAMES[g].emoji + '</span><div class="grow"><h2>' + GAMES[g].name + '</h2><p class="muted small">' + esc(S.games[g].blurb) + '</p></div></div>' +
+        '<span class="label">Who do you want to play?</span><div class="opt-list">' +
+        '<button class="optrow" data-quick="global"><span class="oi">🌍</span><span class="grow"><b>Anyone</b><br><span class="muted small">A random player from anywhere</span></span></button>' +
+        '<button class="optrow" data-quick="country"' + (S.me.country ? '' : ' disabled') + '><span class="oi">' + (flag(S.me.country) || '🏳️') + '</span><span class="grow"><b>Someone in my country</b><br><span class="muted small">' + (S.me.country ? esc(countryName(S.me.country)) : 'Set your country on the Me tab') + '</span></span></button>' +
+        '<button class="optrow" data-quick="nearby"' + (S.me.hasLoc ? '' : ' disabled') + '><span class="oi">📡</span><span class="grow"><b>Someone nearby</b><br><span class="muted small">' + (S.me.hasLoc ? 'Within ' + S.me.radius + ' km' : 'Turn on the radar first') + '</span></span></button>' +
+        '<button class="optrow" data-mklink="' + g + '"><span class="oi">🔗</span><span class="grow"><b>Send a link</b><br><span class="muted small">WhatsApp, Instagram, anywhere</span></span></button>' +
+        (S.friends.length ? '<button class="optrow" data-friendpick="' + g + '"><span class="oi">🤝</span><span class="grow"><b>A friend</b><br><span class="muted small">' + plural(S.friends.length, 'friend') + '</span></span></button>' : '') +
+        '<button class="optrow" data-botplay="' + g + '"><span class="oi">🤖</span><span class="grow"><b>Practise with a bot</b><br><span class="muted small">Half points</span></span></button>' +
+        '</div>';
+    } else if (sheet.kind === 'friends') {
+      h += '<h2>Play ' + GAMES[sheet.game].name + ' with</h2><div class="opt-list">' + S.friends.map(function (p) {
+        return '<button class="optrow" data-dochallenge="' + esc(p.id) + '" data-g="' + sheet.game + '">' + blob(p, p.online ? 'on' : '') + '<span class="grow"><b>' + esc(p.name) + '</b><br><span class="muted small">' + (p.online ? 'Online now' : 'They will play when they open the app') + '</span></span></button>';
+      }).join('') + '</div>';
+    } else if (sheet.kind === 'game') { // pick a game for a known person
+      var p = sheet.person;
+      h += '<div class="row">' + blob(p, 'big') + '<div class="grow"><h2>Challenge ' + esc(p.name) + '</h2><p class="muted small">Pick a game. You play your turn now, they play theirs when they can.</p></div></div>' +
+        gameTiles('data-dochallenge-game');
+      if (!p.friendList) h += '<div class="row wrap" style="justify-content:center"><button class="link" data-block="' + esc(p.id) + '">Block</button><button class="link" data-report="' + esc(p.id) + '">Report</button></div>';
+    } else if (sheet.kind === 'linkgame') {
+      h += '<h2>Which game for the link?</h2>' + gameTiles('data-mklink');
+    } else if (sheet.kind === 'link') {
+      var url = location.origin + '/c/' + sheet.code;
+      h += '<h2>Your challenge link is ready</h2><p>Send it to anyone. Whoever opens it first plays against you. It works for 3 days.</p>' +
+        '<div class="linkbox"><span class="grow">' + esc(url) + '</span></div>' +
+        '<button class="btn grape wide" data-share="' + esc(url) + '" data-sharetext="' + esc('Are we the Same Brain? I challenged you to ' + GAMES[sheet.game].name + '. Takes a minute:') + '">Share link</button>' +
+        '<button class="btn plain wide" data-copy="' + esc(url) + '">Copy link</button>' +
+        '<button class="btn wide" data-open="' + esc(sheet.match) + '">Play my turn now</button>';
+    } else if (sheet.kind === 'rematchpick') {
+      h += '<h2>Pick the next game</h2>' + gameTiles('data-rematchgame');
+    } else if (sheet.kind === 'fmenu') {
+      var f = S.friends.filter(function (x) { return x.id === sheet.who; })[0];
+      if (!f) { closeSheet(); return; }
+      h += '<div class="row">' + blob(f, 'big') + '<h2 class="grow">' + esc(f.name) + '</h2></div><div class="opt-list">' +
+        '<button class="optrow" data-unfriend="' + esc(f.id) + '"><span class="oi">👋</span><b>Remove friend</b></button>' +
+        '<button class="optrow" data-block="' + esc(f.id) + '"><span class="oi">🚫</span><b>Block</b></button>' +
+        '<button class="optrow" data-report="' + esc(f.id) + '"><span class="oi">🚩</span><b>Report and block</b></button></div>';
+    }
+    h += '<button class="btn plain wide" data-close="1">Close</button>';
+    sheetEl.innerHTML = '<div class="sheet-bg" data-bg="1"><div class="sheet" role="dialog" aria-modal="true">' + h + '</div></div>';
+  }
+
+  // ---------- match screen ----------
+  function openMatch(id) {
+    closeSheet();
+    M = { id: id, view: null, phase: 'load', pick: null, t0: 0 };
+    playEl.hidden = false; document.body.style.overflow = 'hidden';
+    renderMatch();
+    refreshMatch();
+  }
+  function closeMatch() {
+    M = null; playEl.hidden = true; playEl.innerHTML = ''; document.body.style.overflow = '';
+    lastHTML = ''; render();
+  }
+  function refreshMatch() {
+    if (!M) return;
+    var id = M.id;
+    get('/api/match', { m: id }).then(function (r) {
+      if (!M || M.id !== id) return;
+      if (!r.ok) { toast((r.data && r.data.error) || 'Could not open that game.'); return closeMatch(); }
+      applyView(r.data.view);
     });
-    h += '</div><p class="muted">' + (m.registered ? 'When two people chat, the longer plan covers both.' : 'Verify your phone to change plan.') + ' Photos are not part of this test version.</p></section>';
-    return h;
   }
-
-  function dailyHTML() {
-    var left = S.daily.filter(function (q) { return q.mine === null; });
-    if (!left.length) { dailyMode = false; tab = 'matches'; toast('Done. Come back tomorrow for five new ones.'); return tabHTML(); }
-    var q = left[0], n = S.daily.length - left.length + 1;
-    var h = '<header><h2 style="font-size:32px">Today\'s five</h2></header>' +
-      '<section class="card"><p class="muted">Question ' + n + ' of ' + S.daily.length + '. No timer, nobody is watching.</p><div class="qtext">' + esc(q.text) + '</div><div class="opts">';
-    q.options.forEach(function (t, k) { h += '<button class="opt" data-dq="' + q.id + '" data-dc="' + k + '"><span class="t">' + esc(t) + '</span></button>'; });
-    h += '</div></section><button class="link" data-dailyback="1">Finish later</button>';
-    return h;
-  }
-
-  function tabHTML() {
-    var body = tab === 'matches' ? matchesTab() : tab === 'friends' ? friendsTab() : tab === 'me' ? meTab() : radarTab();
-    return headerHTML() + body + navHTML();
-  }
-
-  // ---------- duel ----------
-  function duelHTML() {
-    var d = S.duel, m = S.me, o = d.opp, h = '';
-    h += '<div class="row versus"><div class="side">' + blob(m, 'big') + '<span class="name">You</span></div><span class="vs">vs</span>' +
-      '<div class="side">' + blob(o, 'big') + '<span class="name">' + esc(o.name) + (o.bot ? ' (bot)' : '') + '</span></div></div>';
-    h += '<div class="dots" aria-label="Progress">';
-    for (var i = 0; i < d.total; i++) {
-      h += '<i class="' + (i < d.marks.length ? (d.marks[i] ? 'hit' : 'miss') : (d.phase === 'q' && i === d.idx ? 'now' : '')) + '"></i>';
+  function applyView(v) {
+    var prev = M.view;
+    M.view = v;
+    if (M.phase === 'reveal' || M.phase === 'guess' || M.phase === 'sending') { if (M.phase !== 'sending') renderMatch(); return; } // let the current round finish on screen
+    if (v.status === 'done') { M.phase = 'result'; if (!prev || prev.status !== 'done') act('seen', { match: v.id }); }
+    else if (v.status === 'declined') M.phase = 'declined';
+    else if (v.done) M.phase = 'waiting';
+    else if (v.next) {
+      if (M.phase !== 'answer' || !prev || !prev.next || prev.next.index !== v.next.index) { M.phase = v.myProgress === 0 && !M.started ? 'intro' : 'answer'; M.pick = null; startTimer(); }
     }
-    h += '</div>';
+    renderMatch();
+  }
+  function startTimer() { var secs = M.view.info.secs; M.t0 = performance.now(); timer = { end: M.t0 + secs * 1000, total: secs * 1000 }; }
 
-    if (d.phase !== 'done') {
-      h += '<div class="tbar"><b id="tbar"></b></div>';
-      h += '<section class="card"><p class="muted">Question ' + (d.idx + 1) + ' of ' + d.total + '</p><div class="qtext">' + esc(d.q.text) + '</div><div class="opts">';
-      d.q.options.forEach(function (t, k) {
-        var mine = d.mine === k, theirs = d.phase === 'r' && d.theirs === k;
-        var cls = mine && theirs ? ' both' : mine ? ' sel' : '';
-        var dis = d.phase === 'r' || d.mine !== null;
-        h += '<button class="opt' + cls + '" data-ans="' + k + '"' + (dis ? ' disabled' : '') + '><span class="t">' + esc(t) + '</span>' +
-          (mine ? '<span class="tag">You</span>' : '') + (theirs ? '<span class="tag">' + esc(o.emoji) + ' ' + esc(o.name) + '</span>' : '') + '</button>';
+  function versusHTML(v) {
+    var o = v.opp || { name: 'Waiting…', emoji: '❔', color: '#fff' };
+    var dots = '';
+    for (var i = 0; i < 5; i++) {
+      var r = v.rounds[i];
+      var cls = r ? (r.hit === undefined ? 'wait' : (r.hit ? 'hit' : 'miss')) : (v.next && v.next.index === i ? 'now' : '');
+      dots += '<i class="' + cls + '"></i>';
+    }
+    return '<div class="row"><button class="link" data-closematch="1">← Back</button><span class="grow center name">' + v.info.emoji + ' ' + esc(v.info.name) + '</span><span style="width:52px"></span></div>' +
+      '<div class="versus"><div class="side">' + blob(S.me, 'big') + '<span class="name">You</span></div><div class="vs">vs<br><span class="muted small" style="font-family:var(--body)">' +
+      (v.opp ? (v.opp.bot ? 'bot' : v.oppProgress + '/5 played') : '') + '</span></div><div class="side">' + blob(o, 'big' + (v.oppOnline ? ' on' : '')) + '<span class="name">' + esc(o.name) + '</span></div></div>' +
+      '<div class="dots" aria-label="Progress">' + dots + '</div>';
+  }
+
+  function optionsHTML(round, game, mark) {
+    var cls = game === 'meld' ? 'opts meld' : (game === 'sprint' && round.options.every(function (o) { return o.length <= 6; }) ? 'opts grid' : 'opts');
+    return '<div class="' + cls + '">' + round.options.map(function (t, k) {
+      var m = mark ? mark(k) : { cls: '', tags: '', dis: false };
+      return '<button class="opt ' + m.cls + (round.big ? ' bigt' : '') + '" data-ans="' + k + '"' + (m.dis ? ' disabled' : '') + '><span class="t">' + esc(t) + '</span>' + m.tags + '</button>';
+    }).join('') + '</div>';
+  }
+
+  function renderMatch() {
+    if (!M) return;
+    var v = M.view, h = '';
+    if (!v) { playEl.innerHTML = '<div class="inner"><button class="link" data-closematch="1">← Back</button><div class="spinner" style="margin-top:30vh"></div></div>'; return; }
+    h += versusHTML(v);
+    var o = v.opp;
+    if (M.phase === 'intro') {
+      h += '<section class="card center"><span style="font-size:56px">' + v.info.emoji + '</span><h2>' + esc(v.info.name) + '</h2><p>' + esc(v.info.blurb) + '</p>' +
+        '<p class="muted">5 rounds · ' + v.info.secs + ' seconds each' + (o ? '' : ' · whoever opens your link plays the same rounds') + '</p>' +
+        '<button class="btn wide" data-begin="1">Start</button>' + (!v.isA && v.myProgress === 0 ? '<button class="link" data-decline="' + esc(v.id) + '">Not now, pass</button>' : '') + '</section>';
+    } else if (M.phase === 'answer' || M.phase === 'guess') {
+      var r = v.next, g = v.game;
+      h += '<div class="tbar"><b id="tbar"></b></div><section class="card">';
+      h += '<p class="kind">' + (r.kind ? esc(r.kind) : 'Round ' + (r.index + 1) + ' of 5') + '</p>';
+      if (g === 'guess') h += '<p class="name" style="color:var(--grape)">' + (M.phase === 'answer' ? 'Step 1: your own answer' : 'Step 2: what will ' + esc(o ? o.name : 'they') + ' pick?') + '</p>';
+      if (g === 'meld') h += '<p class="muted">Pick the word ' + esc(o ? o.name : 'they') + ' will pick too.</p>';
+      h += '<div class="qtext">' + esc(r.text) + '</div>';
+      if (r.show) h += '<div class="show">' + esc(r.show) + '</div>';
+      h += optionsHTML(r, g, function (k) {
+        if (M.phase === 'guess') return { cls: k === M.pick ? 'sel dim' : '', tags: k === M.pick ? '<span class="tag">You</span>' : '', dis: false };
+        return { cls: '', tags: '', dis: false };
       });
-      h += '</div>';
-      if (d.phase === 'r') {
-        var hit = d.marks[d.marks.length - 1];
-        h += '<div class="banner ' + (hit ? 'hit' : 'miss') + '">' + (hit ? 'Same brain!' : (d.mine === null || d.theirs === null ? 'Too slow!' : 'Different planets.')) + '</div>';
-      } else {
-        h += '<p class="muted center">' + (d.mine === null
-          ? (d.oppAnswered ? esc(o.name) + ' has answered. Your turn!' : 'Pick the one that is most you.')
-          : 'Locked in. Waiting for ' + esc(o.name) + '…') + '</p>';
-      }
-      h += '</section><button class="link" data-leave="1">Quit this game</button>';
-    } else {
-      var f = d.final;
-      h += '<section class="card"><div class="pct">' + f.pct + '%</div><h2 class="center">' + esc(f.verdict) + '</h2>' +
-        '<p class="muted center">' + f.matches + ' of ' + d.total + ' answers matched' + (f.points ? ' · +' + f.points + ' points each' : ' · practice round, no points') + '</p></section>';
-      if (!o.bot) {
-        h += '<section class="card"><h2>Keep talking?</h2>';
-        if (d.oppLeft) h += '<p class="muted">' + esc(o.name) + ' has left.</p>';
-        else if (d.talk === true) h += '<p>You said yes. If ' + esc(o.name) + ' says yes too, the chat opens.</p>';
-        else if (d.talk === false) h += '<p class="muted">You passed. ' + esc(o.name) + ' is not told.</p>';
-        else h += '<p>If you both say yes, a private chat opens for ' + esc(d.chatLabel) + '. If either of you passes, nothing happens and nobody is told.</p>' +
-          '<div class="row"><button class="btn mint grow" data-talk="1">Keep talking</button><button class="btn plain grow" data-talk="0">Pass</button></div>';
-        h += '</section>';
-      }
-      h += '<section class="card"><h2>Quick reaction</h2>';
-      if (d.reactions.length) {
-        h += '<div class="feed">';
-        d.reactions.forEach(function (r) { h += '<div class="bubble' + (r.mine ? ' mine' : '') + '">' + esc(REACT[r.key] || '') + '</div>'; });
-        h += '</div>';
-      }
-      h += '<div class="reacts">';
-      Object.keys(REACT).forEach(function (k) { h += '<button class="btn small plain" data-react="' + k + '"' + (d.oppLeft ? ' disabled' : '') + '>' + esc(REACT[k]) + '</button>'; });
-      h += '</div></section>';
-      h += '<div class="row wrap">' +
-        '<button class="btn sky grow" data-rematch="1"' + (d.oppLeft || d.rematch.me ? ' disabled' : '') + '>' +
-        (d.oppLeft ? esc(o.name) + ' left' : d.rematch.me ? 'Waiting for ' + esc(o.name) + '…' : d.rematch.them ? esc(o.name) + ' wants a rematch. Go!' : 'Rematch') + '</button>' +
-        '<button class="btn plain grow" data-leave="1">Back to radar</button></div>';
-      if (!o.bot) h += '<div class="row wrap" style="justify-content:center"><button class="link" data-block="' + esc(o.id) + '">Block ' + esc(o.name) + '</button><button class="link" data-report="' + esc(o.id) + '">Report and block</button></div>';
-    }
-    return h;
-  }
-
-  // ---------- chat ----------
-  function chatShell(c) {
-    var o = c.opp, h = '';
-    h += '<header class="row">' + blob(o, 'big') + '<div class="grow"><div class="name" style="font-size:20px">' + esc(o.name) + '</div><div class="muted">' + esc(about(o)) + '</div></div>' +
-      (c.phase === 'open' ? '<span class="clock" id="ctime"></span>' : '') + '</header>';
-    h += '<section class="card">';
-    if (c.prompt) h += '<div class="note">' + esc(c.prompt) + '</div>';
-    h += '<div class="feed" id="feed" aria-live="polite"></div>';
-    if (c.phase === 'open') {
-      h += '<div class="reacts">' + Object.keys(CHAT_PRESETS).map(function (k) { return '<button class="btn small plain" data-preset="' + k + '">' + esc(CHAT_PRESETS[k]) + '</button>'; }).join('') + '</div>';
-      if (c.canType) h += '<div class="inputrow"><input type="text" id="msg" maxlength="200" placeholder="Type a message" autocomplete="off" aria-label="Message"><button class="btn" data-send="1">Send</button></div>';
-      else h += '<p class="muted">Ready-made messages only for now. Verify your phone on the Me tab to type your own.</p>';
-      h += '<p class="muted">Phone numbers, links and social accounts are blocked.</p>';
-    }
-    h += '</section>';
-    if (c.phase === 'open') {
-      h += '<div class="row wrap" style="justify-content:center"><button class="btn plain small" data-endchat="1">End chat</button>' +
-        '<button class="link" data-block="' + esc(o.id) + '">Block</button><button class="link" data-report="' + esc(o.id) + '">Report and block</button></div>';
-    } else if (c.phase === 'decide') {
-      h += '<section class="card"><h2>Chat over. Add ' + esc(o.name) + ' as a friend?</h2>';
-      if (c.myDecision === true) h += '<p>You said yes. Waiting for ' + esc(o.name) + '…</p>';
-      else h += '<p class="muted">You become friends only if you both say yes. Friends can chat again any time.</p>' +
-        '<div class="row"><button class="btn mint grow" data-decide="1">Add friend</button><button class="btn plain grow" data-decide="0">Goodbye</button></div>';
       h += '</section>';
-    } else {
-      var text = { friends: 'You and ' + o.name + ' are now friends. Find them on the Friends tab.', no: 'No friend added this time.',
-        full: 'A friends list is full, so nobody was added.', left: o.name + ' left the chat.', ended: 'Chat ended.' }[c.result] || 'Chat ended.';
-      h += '<section class="card"><h2>' + esc(text) + '</h2><button class="btn wide" data-chatleave="1">Back</button></section>';
+    } else if (M.phase === 'reveal') {
+      h += revealHTML(v, M.lastIndex);
+    } else if (M.phase === 'waiting') {
+      h += '<section class="card center"><span style="font-size:48px">⏳</span><h2>Your turn is done</h2>';
+      if (!o) {
+        var url = location.origin + '/c/' + v.code;
+        h += '<p>Nobody has opened your link yet. Send it to someone and you will see the result when they play.</p><div class="linkbox"><span class="grow">' + esc(url) + '</span></div>' +
+          '<button class="btn grape wide" data-share="' + esc(url) + '" data-sharetext="' + esc('Are we the Same Brain? I challenged you to ' + v.info.name + '. Takes a minute:') + '">Share link</button>' +
+          '<button class="link" data-cancelmatch="' + esc(v.id) + '">Delete this challenge</button>';
+      } else {
+        h += '<p>' + esc(o.name) + (v.oppProgress ? ' is on round ' + Math.min(5, v.oppProgress + 1) + ' of 5.' : ' has not started yet.') + ' You will get the result here' + (v.oppOnline ? ' in a moment.' : ' when they play.') + '</p>';
+      }
+      h += reviewHTML(v) + '<button class="btn plain wide" data-closematch="1">Back to games</button></section>';
+    } else if (M.phase === 'declined') {
+      h += '<section class="card center"><h2>' + esc(o ? o.name : 'They') + ' passed on this one</h2><p>No worries. Try another game.</p><button class="btn wide" data-closematch="1">Back</button></section>';
+    } else if (M.phase === 'result') {
+      h += resultHTML(v);
     }
-    return h;
-  }
-  function renderChat() {
-    var c = S.chat;
-    clock = { key: 'chat', end: performance.now() + (c.msLeft || 0), total: 1, none: c.msLeft === null };
-    var key = [c.id, c.phase, c.myDecision, c.result, c.canType].join('|');
-    if (key !== chatKey) { chatKey = key; lastHTML = ''; feedHTML = ''; app.innerHTML = chatShell(c); }
-    var html = c.msgs.map(function (m) { return '<div class="bubble' + (m.mine ? ' mine' : '') + '">' + esc(m.text) + '</div>'; }).join('') ||
-      '<p class="muted center">Say hello.</p>';
-    if (html !== feedHTML) { feedHTML = html; var f = document.getElementById('feed'); f.innerHTML = html; f.scrollTop = f.scrollHeight; }
+    playEl.innerHTML = '<div class="inner">' + h + '</div>';
     tick();
   }
-  function sendMsg() {
-    var i = document.getElementById('msg'); if (!i) return;
-    var text = i.value.trim(); if (!text) return;
-    act('say', { text: text }).then(function (ok) { if (ok) { i.value = ''; } i.focus(); });
+
+  function revealHTML(v, i) {
+    var r = v.rounds[i], o = v.opp, g = v.game, h = '<section class="card">';
+    h += '<p class="kind">' + (r.kind ? esc(r.kind) : 'Round ' + (i + 1) + ' of 5') + '</p><div class="qtext">' + esc(r.text) + '</div>';
+    if (r.show) h += '<div class="show">' + esc(r.show) + '</div>';
+    var oname = o ? esc(o.emoji + ' ' + o.name) : 'Them';
+    h += optionsHTML(r, g, function (k) {
+      var tags = '', cls = '';
+      if (g === 'sprint') {
+        if (k === r.answer) cls = 'right'; else if (k === r.mine) cls = 'wrong'; else cls = 'dim';
+        if (k === r.mine) tags += '<span class="tag">You</span>';
+        if (r.theirs !== undefined && k === r.theirs) tags += '<span class="tag">' + oname + '</span>';
+      } else if (g === 'guess') {
+        if (k === r.mine) tags += '<span class="tag">You</span>';
+        if (k === r.myGuess) tags += '<span class="tag">Your guess</span>';
+        if (r.theirs !== undefined && k === r.theirs) { tags += '<span class="tag">' + oname + '</span>'; cls = r.hit ? 'right' : 'sel'; }
+      } else {
+        if (k === r.mine) { tags += '<span class="tag">You</span>'; cls = 'sel'; }
+        if (r.theirs !== undefined && k === r.theirs) { tags += '<span class="tag">' + oname + '</span>'; cls = k === r.mine ? 'both' : 'sel'; }
+        if (!cls) cls = 'dim';
+      }
+      return { cls: cls, tags: tags, dis: true };
+    });
+    var msg, ok;
+    if (g === 'sprint') { ok = r.mine === r.answer; msg = r.mine === null ? 'Out of time!' : (ok ? 'Correct! ' + (r.ms / 1000).toFixed(1) + 's' : 'Not quite.'); }
+    else if (r.theirs === undefined) { ok = null; msg = (o ? esc(o.name) + ' has not answered this yet.' : 'Locked in.') + ' You will see it at the end.'; }
+    else if (g === 'guess') { ok = r.hit; msg = r.hit ? 'You read their mind!' : 'Wrong guess.'; if (r.theirHit) msg += ' They guessed you right.'; }
+    else { ok = r.hit; msg = r.hit ? (g === 'meld' ? 'Mind meld!' : 'Same brain!') : (r.mine === null ? 'Too slow!' : 'Different planets.'); }
+    h += '<div class="banner ' + (ok === true ? 'hit' : ok === false ? 'miss' : '') + '">' + msg + '</div>';
+    h += '<button class="btn wide" data-nextround="1">' + (v.myProgress >= 5 ? 'See where we stand' : 'Next') + '</button></section>';
+    return h;
   }
 
-  // ---------- render loop ----------
-  function renderOverlay() {
-    var h = '';
-    if (S && S.invite && !S.duel && !S.chat) {
-      var f = S.invite.from, chat = S.invite.kind === 'chat';
-      h = '<div class="overlay" role="dialog" aria-modal="true" aria-label="Invitation"><div class="card">' + blob(f, 'big') +
-        '<h2>' + esc(f.name) + (chat ? ' wants to chat' : ' wants to play') + '</h2><p class="muted">' + (chat ? 'Your friend is online.' : esc(about(f)) + (about(f) ? '. ' : '') + 'Five quick questions, about a minute.') + '</p>' +
-        '<div class="row"><button class="btn mint" data-accept="1">' + (chat ? 'Open chat' : 'Let\'s play') + '</button><button class="btn plain" data-decline="1">Not now</button></div></div></div>';
+  function reviewHTML(v) {
+    if (!v.rounds.length) return '';
+    var g = v.game, o = v.opp;
+    return '<div class="review" style="text-align:left">' + v.rounds.map(function (r, i) {
+      var mk = r.hit === undefined ? '' : (r.hit ? 'hit' : 'miss');
+      var line;
+      var opt = function (k) { return k === null || k === undefined ? 'no answer' : esc(r.options[k]); };
+      if (g === 'sprint') line = 'You: <b>' + opt(r.mine) + '</b>' + (r.theirs !== undefined ? ' · ' + esc(o ? o.name : 'Them') + ': <b>' + opt(r.theirs) + '</b>' : '') + ' · Answer: <b>' + opt(r.answer) + '</b>';
+      else if (g === 'guess') line = 'You: <b>' + opt(r.mine) + '</b> · Your guess: <b>' + opt(r.myGuess) + '</b>' + (r.theirs !== undefined ? ' · ' + esc(o ? o.name : 'Them') + ': <b>' + opt(r.theirs) + '</b>' : '');
+      else line = 'You: <b>' + opt(r.mine) + '</b>' + (r.theirs !== undefined ? ' · ' + esc(o ? o.name : 'Them') + ': <b>' + opt(r.theirs) + '</b>' : '');
+      return '<div class="rv"><span class="mk ' + mk + '">' + (i + 1) + '</span><div><div class="name">' + esc(r.text) + (r.show ? ' ' + esc(r.show) : '') + '</div><div>' + line + '</div></div></div>';
+    }).join('') + '</div>';
+  }
+
+  function resultHTML(v) {
+    var R = v.result, o = v.opp, g = v.game, h = '<section class="card center">';
+    if (g === 'same' || g === 'meld') h += '<div class="pct">' + R.pct + '%</div>';
+    else h += '<div class="pct" style="font-size:72px">' + R.me + ' – ' + R.them + '</div><p class="name">' + ({ win: '🏆 You win!', lose: 'You lose', tie: 'Tie' }[R.outcome]) + '</p>';
+    h += '<h2>' + esc(R.verdict) + '</h2><p class="muted">' + (g === 'sprint' ? 'Your time ' + (R.meMs / 1000).toFixed(1) + 's · theirs ' + (R.themMs / 1000).toFixed(1) + 's · ' : '') + '+' + R.xp + ' xp</p></section>';
+    if (o && !o.bot) {
+      h += '<section class="card"><div class="row">' + blob(o, 'big') + '<div class="grow"><div class="name">' + esc(o.name) + '</div><div class="muted small">Lv ' + o.level + ' ' + flag(o.country) + '</div></div>';
+      if (v.friend === 'yes') h += '<span class="pill res">Friends</span>';
+      else if (v.friend === 'asked') h += '<span class="pill">Request sent</span>';
+      else h += '<button class="btn sm mint" data-befriend="' + esc(o.id) + '">' + (v.friend === 'theyAsked' ? 'Accept friend' : 'Add friend') + '</button>';
+      h += '</div>';
+      if (v.reacts.length) h += '<div class="feed">' + v.reacts.map(function (r) { return '<div class="bubble' + (r.mine ? ' mine' : '') + '">' + esc(r.text) + '</div>'; }).join('') + '</div>';
+      h += '<div class="reacts">' + Object.keys(REACT).map(function (k) { return '<button class="btn sm plain" data-react="' + k + '">' + REACT[k] + '</button>'; }).join('') + '</div>';
+      h += '<p class="muted small center">Ready-made messages only, so everyone stays safe.</p></section>';
     }
-    if (overlayEl.innerHTML !== h) overlayEl.innerHTML = h;
+    h += '<div class="row wrap"><button class="btn grow" data-rematch="' + g + '">Rematch</button><button class="btn sky grow" data-rematchother="1">Another game</button></div>';
+    h += '<section class="card"><h3>Round by round</h3>' + reviewHTML(v) + '</section>';
+    h += '<button class="btn plain wide" data-closematch="1">Back to games</button>';
+    if (o && !o.bot) h += '<div class="row wrap" style="justify-content:center"><button class="link" data-block="' + esc(o.id) + '">Block ' + esc(o.name) + '</button><button class="link" data-report="' + esc(o.id) + '">Report</button></div>';
+    return h;
   }
 
+  function answerRound(k) {
+    var v = M.view, r = v.next, g = v.game;
+    var ms = Math.round(performance.now() - M.t0);
+    if (g === 'guess' && M.phase === 'answer') {
+      M.pick = k; M.phase = 'guess'; renderMatch(); return; // same timer keeps running
+    }
+    var payload = { match: v.id, round: r.index, ms: ms };
+    if (g === 'guess') { payload.choice = M.pick; payload.guess = k; } else payload.choice = k;
+    M.phase = 'sending';
+    playEl.querySelectorAll('.opt').forEach(function (b) { b.disabled = true; });
+    act('answer', payload).then(function (res) {
+      if (!M) return;
+      if (!res) { M.phase = 'answer'; return refreshMatch(); }
+      M.view = res.view; M.lastIndex = r.index; M.phase = 'reveal';
+      renderMatch();
+      if (g === 'sprint' || res.view.rounds[r.index].theirs === undefined) {
+        clearTimeout(M.auto); M.auto = setTimeout(function () { if (M && M.phase === 'reveal' && M.lastIndex === r.index) nextRound(); }, 1600);
+      }
+    });
+  }
+  function nextRound() {
+    clearTimeout(M.auto);
+    M.phase = 'next';
+    applyView(M.view);
+  }
+  function timeUp() {
+    if (!M || (M.phase !== 'answer' && M.phase !== 'guess')) return;
+    var v = M.view, g = v.game;
+    var payload = { match: v.id, round: v.next.index, ms: v.info.secs * 1000, choice: g === 'guess' ? M.pick : null };
+    if (g === 'guess') payload.guess = null;
+    M.phase = 'sending';
+    act('answer', payload).then(function (res) {
+      if (!M || !res) return refreshMatch();
+      M.view = res.view; M.lastIndex = v.next.index; M.phase = 'reveal'; renderMatch();
+      clearTimeout(M.auto); M.auto = setTimeout(function () { if (M && M.phase === 'reveal') nextRound(); }, 1600);
+    });
+  }
+
+  // ---------- daily brain ----------
+  function openDaily(review) {
+    get('/api/daily').then(function (r) {
+      if (!r.ok) return toast('Could not load the Daily Brain.');
+      D = { data: r.data, i: 0, answers: [], phase: review || r.data.done ? 'review' : 'intro' };
+      playEl.hidden = false; document.body.style.overflow = 'hidden';
+      renderDaily();
+    });
+  }
+  function closeDaily() { D = null; playEl.hidden = true; playEl.innerHTML = ''; document.body.style.overflow = ''; boards = {}; lastHTML = ''; render(); }
+  function renderDaily() {
+    var d = D.data, h = '<div class="row"><button class="link" data-closedaily="1">← Back</button><span class="grow center name">📅 Daily Brain</span><span style="width:52px"></span></div>';
+    if (D.phase === 'intro') {
+      h += '<section class="card center"><span style="font-size:56px">📅</span><h2>Today\'s five puzzles</h2><p>Same puzzles for everyone today. 20 seconds each. One try, so get comfortable.</p><button class="btn wide" data-dailygo="1">Start</button></section>';
+    } else if (D.phase === 'play') {
+      var r = d.rounds[D.i];
+      h += '<div class="dots">' + [0, 1, 2, 3, 4].map(function (i) { return '<i class="' + (i < D.i ? 'wait' : i === D.i ? 'now' : '') + '"></i>'; }).join('') + '</div>' +
+        '<div class="tbar"><b id="tbar"></b></div><section class="card"><p class="kind">' + esc(r.kind) + ' · ' + (D.i + 1) + ' of 5</p><div class="qtext">' + esc(r.text) + '</div>' +
+        (r.show ? '<div class="show">' + esc(r.show) + '</div>' : '') + optionsHTML(r, 'sprint', null).replace(/data-ans=/g, 'data-dans=') + '</section>';
+    } else if (D.phase === 'sending') {
+      h += '<div class="spinner" style="margin-top:20vh"></div>';
+    } else {
+      var mine = d.mine;
+      h += '<section class="card center"><div class="pct" style="font-size:72px">' + mine.score + '/5</div><h2>' + (['Tough day for the brain.', 'One right. Warm-up done.', 'Two right. Getting there.', 'Three right. Solid.', 'Four right. Sharp!', 'Perfect five. Genius mode.'][mine.score]) + '</h2>' +
+        '<p class="muted">' + (mine.ms / 1000).toFixed(1) + ' seconds in total. Come back tomorrow for new puzzles.</p>' +
+        '<button class="btn grape wide" data-share="' + esc(location.origin) + '" data-sharetext="' + esc('I got ' + mine.score + '/5 on today\'s Daily Brain in ' + (mine.ms / 1000).toFixed(1) + 's. Can you beat me?') + '">Challenge friends to beat it</button></section>';
+      h += '<section class="card"><h3>Your answers</h3><div class="review">' + d.rounds.map(function (r, i) {
+        var p = r.picked, ok = p === r.answer;
+        return '<div class="rv"><span class="mk ' + (ok ? 'hit' : 'miss') + '">' + (i + 1) + '</span><div><div class="name">' + esc(r.text) + (r.show ? ' ' + esc(r.show) : '') + '</div><div>You: <b>' + (p === null || p === undefined ? 'no answer' : esc(r.options[p])) + '</b> · Answer: <b>' + esc(r.options[r.answer]) + '</b></div></div></div>';
+      }).join('') + '</div></section><button class="btn plain wide" data-closedaily="1">Back</button>';
+    }
+    playEl.innerHTML = '<div class="inner">' + h + '</div>';
+    tick();
+  }
+  function dailyAnswer(k) {
+    D.answers.push({ c: k, ms: Math.round(performance.now() - D.t0) });
+    D.i++;
+    if (D.i >= 5) {
+      D.phase = 'sending'; renderDaily();
+      act('daily', { answers: D.answers }).then(function (r) { if (!D) return; openDaily(true); });
+    } else { D.t0 = performance.now(); timer = { end: D.t0 + 20000, total: 20000 }; renderDaily(); }
+  }
+
+  // ---------- brain card ----------
+  function shareCard() {
+    var go = function () { drawCard(); };
+    if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('80px "Bagel Fat One"'), document.fonts.load('800 40px "Onest"')]).then(go, go); else go();
+  }
+  function drawCard() {
+    var m = S.me, t = m.type, W = 1080, H = 1350;
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    var font = function (sz, fam) { return fam === 'd' ? sz + 'px "Bagel Fat One", "Arial Rounded MT Bold", sans-serif' : '800 ' + sz + 'px "Onest", "Segoe UI", sans-serif'; };
+    x.fillStyle = '#FFC93C'; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#1D1A3A'; roundRect(x, 70, 150, W - 140, H - 300, 56); x.fill();
+    x.fillStyle = '#FFF8E4'; roundRect(x, 60, 140, W - 140, H - 300, 56); x.fill();
+    x.lineWidth = 8; x.strokeStyle = '#1D1A3A'; x.stroke();
+    x.textAlign = 'center'; x.fillStyle = '#1D1A3A';
+    x.font = font(64, 'd'); x.fillText('Same Brain?', W / 2, 100);
+    x.font = font(220); x.fillText(t.icon, W / 2 - 10, 420);
+    x.font = font(44, 'b'); x.fillStyle = '#5d597a'; x.fillText('My brain type is', W / 2 - 10, 520);
+    x.font = font(104, 'd'); x.fillStyle = '#FF5D5D'; x.fillText(t.name, W / 2 - 10, 640);
+    x.fillStyle = '#1D1A3A'; x.font = font(40, 'b'); wrap(x, t.text, W / 2 - 10, 720, 760, 52);
+    var st = m.stats, played = st.games.same + st.games.guess + st.games.meld + st.games.sprint;
+    [['Level', m.level], ['Games', played], ['Streak', m.streak]].forEach(function (s, i) {
+      var cx = 230 + i * 300;
+      x.fillStyle = '#FFFFFF'; roundRect(x, cx - 120, 880, 240, 170, 28); x.fill(); x.lineWidth = 6; x.stroke();
+      x.fillStyle = '#1D1A3A'; x.font = font(80, 'd'); x.fillText(String(s[1]), cx, 990); x.font = font(32, 'b'); x.fillStyle = '#5d597a'; x.fillText(s[0], cx, 1030);
+    });
+    x.fillStyle = '#1D1A3A'; x.font = font(46, 'b'); x.fillText(m.emoji + ' ' + m.name, W / 2 - 10, 1130);
+    x.font = font(40, 'b'); x.fillText('What\'s your brain type? ' + location.host, W / 2, H - 50);
+    act('card');
+    c.toBlob(function (blob) {
+      var file = new File([blob], 'my-brain-type.png', { type: 'image/png' });
+      var text = 'My brain type is ' + t.name + ' ' + t.icon + '. What is yours? ' + location.origin;
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], text: text }).catch(function () {});
+      } else {
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-brain-type.png';
+        document.body.appendChild(a); a.click(); a.remove();
+        toast('Card saved. Post it anywhere!');
+      }
+    }, 'image/png');
+  }
+  function roundRect(x, l, t, w, h, r) { x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r); x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath(); }
+  function wrap(x, text, cx, y, max, lh) {
+    var words = text.split(' '), line = '';
+    words.forEach(function (w) { var test = line ? line + ' ' + w : w; if (x.measureText(test).width > max && line) { x.fillText(line, cx, y); y += lh; line = w; } else line = test; });
+    if (line) x.fillText(line, cx, y);
+  }
+
+  function share(url, text) {
+    if (navigator.share) { navigator.share({ title: 'Same Brain?', text: text, url: url }).catch(function () {}); return; }
+    copy(text + ' ' + url);
+  }
+  function copy(s) {
+    if (navigator.clipboard) navigator.clipboard.writeText(s).then(function () { toast('Copied.'); }, function () { toast('Could not copy. Select the text and copy it.'); });
+    else toast('Select the text and copy it.');
+  }
+
+  // ---------- render ----------
   function render() {
+    if (!me) return renderWelcome();
     if (!S) return;
-    renderOverlay();
-    if (S.chat) return renderChat();
-    chatKey = '';
+    if (sheet) renderSheet();
     var html;
-    if (S.duel) {
-      var key = S.duel.id + S.duel.phase + S.duel.idx;
-      if (key !== clock.key) clock = { key: key, end: performance.now() + S.duel.msLeft, total: S.duel.phase === 'q' ? 15000 : 3500 };
-      html = duelHTML();
-    } else if (S.me.needsProfile || editProfile) html = profileHTML();
-    else if (dailyMode) html = dailyHTML();
-    else html = tabHTML();
-    if (holding && !S.duel) return;
+    if (!S.me.setup || editing) html = setupHTML();
+    else html = headerHTML() + (tab === 'friends' ? friendsTab() : tab === 'daily' ? dailyTab() : tab === 'me' ? meTab() : playTab()) + navHTML();
+    if (holding) return;
     if (html === lastHTML) return;
+    var focused = document.activeElement && document.activeElement.id;
+    if (focused === 'country') return;
     lastHTML = html;
     app.innerHTML = html;
-    tick();
     var r = document.getElementById('radius');
     if (r) {
       r.oninput = function () { holding = true; document.getElementById('rlabel').textContent = r.value + ' km'; };
-      r.onchange = function () { holding = false; store('sb_radius', +r.value); act('radius', { km: +r.value }); };
+      r.onchange = function () { holding = false; store('sb_radius', +r.value); act('radius', { km: +r.value }); boards = {}; };
     }
-    // typed values live outside the HTML so a refresh never wipes them
-    var el;
-    if ((el = document.getElementById('pname')) && pf) el.value = pf.name || '';
-    if ((el = document.getElementById('phone'))) el.value = reg.phone;
-    if ((el = document.getElementById('code'))) el.value = reg.code;
+    var sel = document.getElementById('country');
+    if (sel) sel.onchange = function () { setupForm.country = sel.value; };
   }
 
   function tick() {
     var bar = document.getElementById('tbar');
-    if (bar) bar.style.width = Math.max(0, Math.min(100, (clock.end - performance.now()) / clock.total * 100)) + '%';
-    var ct = document.getElementById('ctime');
-    if (ct) {
-      if (clock.none) ct.textContent = 'No limit';
-      else {
-        var s = Math.max(0, Math.ceil((clock.end - performance.now()) / 1000));
-        ct.textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
-        ct.className = 'clock' + (s <= 30 ? ' low' : '');
-      }
+    if (!bar) return;
+    var left = timer.end - performance.now();
+    bar.style.width = Math.max(0, Math.min(100, left / timer.total * 100)) + '%';
+    if (left <= 0) {
+      if (M && (M.phase === 'answer' || M.phase === 'guess')) timeUp();
+      else if (D && D.phase === 'play') dailyAnswer(null);
     }
   }
-  setInterval(tick, 200);
+  setInterval(tick, 100);
 
-  document.addEventListener('input', function (ev) {
-    var t = ev.target;
-    if (t.id === 'pname' && pf) pf.name = t.value;
-    else if (t.id === 'phone') reg.phone = t.value;
-    else if (t.id === 'code') reg.code = t.value;
-  });
-  document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Enter' && ev.target.id === 'msg') { ev.preventDefault(); sendMsg(); }
-  });
+  function locate() {
+    return new Promise(function (resolve, reject) {
+      if (DEMO) return resolve({ lat: 33.8938 + (Math.random() - 0.5) * 0.04, lng: 35.5018 + (Math.random() - 0.5) * 0.04 });
+      if (!navigator.geolocation) return reject(new Error('This browser cannot share a location.'));
+      navigator.geolocation.getCurrentPosition(function (pos) { resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }); },
+        function (e) { reject(new Error(e.code === 1 ? 'Location is blocked. Allow it for this site in your browser settings, then try again.' : 'Could not get your location. Check that location is on, then try again.')); },
+        { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 });
+    });
+  }
 
+  // ---------- clicks ----------
   document.addEventListener('click', function (ev) {
-    var t = ev.target.closest('button'); if (!t || !me || !S) return;
+    var t = ev.target.closest('button, [data-bg]');
+    if (!t || !me || !S) return;
+    if (t.dataset.bg !== undefined && ev.target !== t) return; // clicks inside the sheet
     var d = t.dataset;
-    if (d.tab) { tab = d.tab; openMore = null; render(); window.scrollTo(0, 0); }
-    else if (d.ch) act('challenge', { who: d.ch });
-    else if (d.chatreq) act('chatreq', { who: d.chatreq });
-    else if (d.cancel) act('cancel');
-    else if (d.bot) act('bot');
-    else if (d.ans !== undefined) act('answer', { choice: +d.ans });
-    else if (d.react) act('react', { key: d.react });
-    else if (d.rematch) act('rematch');
-    else if (d.talk !== undefined) act('talk', { yes: d.talk === '1' });
-    else if (d.leave) act('leave');
-    else if (d.accept) act('respond', { accept: true });
-    else if (d.decline) act('respond', { accept: false });
-    else if (d.more) { openMore = openMore === d.more ? null : d.more; render(); }
-    else if (d.block) { openMore = null; act('block', { who: d.block }).then(function (ok) { if (ok) toast('Blocked. You will not see each other again.'); }); }
-    else if (d.report) { openMore = null; act('report', { who: d.report }).then(function (ok) { if (ok) toast('Reported and blocked. Thank you.'); }); }
-    else if (d.unfriend) { openMore = null; act('unfriend', { who: d.unfriend }); }
-    else if (d.wave) act('wave', { who: d.wave });
-    else if (d.unwave) act('unwave', { who: d.unwave });
-    else if (d.daily) { dailyMode = true; render(); window.scrollTo(0, 0); }
-    else if (d.dailyback) { dailyMode = false; render(); }
-    else if (d.dq !== undefined) act('daily', { q: +d.dq, choice: +d.dc });
-    else if (d.preset) act('say', { preset: d.preset });
-    else if (d.send) sendMsg();
-    else if (d.endchat) act('endchat');
-    else if (d.decide !== undefined) act('decide', { add: d.decide === '1' });
-    else if (d.chatleave) act('chatleave');
-    else if (d.editprofile) { editProfile = true; pf = null; render(); window.scrollTo(0, 0); }
-    else if (d.pfcancel) { editProfile = false; pf = null; render(); }
-    else if (d.pfage) { pf.age = d.pfage; render(); }
-    else if (d.pfintent) { pf.intent = d.pfintent; render(); }
-    else if (d.pfint) {
-      var i = pf.interests.indexOf(d.pfint);
-      if (i >= 0) pf.interests.splice(i, 1); else if (pf.interests.length < 3) pf.interests.push(d.pfint); else toast('Three is the limit. Tap one to remove it first.');
-      render();
-    }
-    else if (d.pfsave) {
-      act('profile', { age: pf.age, intent: pf.intent, interests: pf.interests, name: S.me.registered ? pf.name : undefined })
-        .then(function (ok) { if (ok) { editProfile = false; pf = null; render(); } });
-    }
-    else if (d.regstart) act('reg_start', { phone: reg.phone }).then(function (r) { if (r) { reg.testCode = r.testCode; reg.code = ''; render(); } });
-    else if (d.regreset) { reg.testCode = null; reg.code = ''; render(); }
-    else if (d.regverify) {
-      act('reg_verify', { code: reg.code }).then(function (r) {
+    if (d.bg || d.close) return closeSheet();
+    if (d.tab) { tab = d.tab; lastHTML = ''; render(); window.scrollTo(0, 0); return; }
+
+    // setup
+    if (d.sname) { setupForm.name = d.sname; lastHTML = ''; return render(); }
+    if (d.semoji) { setupForm.emoji = d.semoji; lastHTML = ''; return render(); }
+    if (d.scolor) { setupForm.color = d.scolor; lastHTML = ''; return render(); }
+    if (d.reroll) { fetch('/api/names').then(function (r) { return r.json(); }).then(function (j) { setupForm.names = j.names; setupForm.name = null; lastHTML = ''; render(); }); return; }
+    if (d.scancel) { editing = false; setupForm = null; lastHTML = ''; return render(); }
+    if (d.ssave) {
+      var f = setupForm, wasNew = !S.me.setup;
+      act('setup', { name: f.name, emoji: f.emoji, color: f.color, country: f.country }).then(function (r) {
         if (!r) return;
-        reg = { phone: '', code: '', testCode: null };
-        if (r.switchTo) { me = r.switchTo; store('sb_player', me); connect(); toast('Welcome back. Your account is restored.'); }
-        else toast('Phone verified.');
+        editing = false; setupForm = null; lastHTML = '';
+        if (wasNew && LINK) claimLink();
       });
+      return;
     }
-    else if (d.plan) act('plan', { plan: d.plan });
+    if (d.edit) { editing = true; setupForm = null; fetch('/api/names').then(function (r) { return r.json(); }).then(function (j) { if (setupForm) { setupForm.names = [S.me.name].concat(j.names.slice(0, 2)); lastHTML = ''; render(); } }); lastHTML = ''; render(); window.scrollTo(0, 0); return; }
+
+    // choosing games and people
+    if (d.pickgame) return openSheet({ kind: 'who', game: d.pickgame });
+    if (d.quick) { var g = sheet.game; closeSheet(); act('quick', { game: g, scope: d.quick }).then(function (r) { if (r && r.match) openMatch(r.match); }); return; }
+    if (d.unqueue) return act('unqueue');
+    if (d.botplay) { closeSheet(); act('bot', { game: d.botplay }).then(function (r) { if (r) openMatch(r.match); }); return; }
+    if (d.friendpick) return openSheet({ kind: 'friends', game: d.friendpick });
+    if (d.linkpick) return openSheet({ kind: 'linkgame' });
+    if (d.mklink) { act('link', { game: d.mklink }).then(function (r) { if (r) openSheet({ kind: 'link', code: r.code, match: r.match, game: d.mklink }); }); return; }
+    if (d.challenge) {
+      var p = S.friends.concat(S.nearby).filter(function (x) { return x.id === d.challenge; })[0];
+      if (p) openSheet({ kind: 'game', person: p });
+      return;
+    }
+    if (d.dochallengeGame) { var who = sheet.person.id; closeSheet(); act('challenge', { who: who, game: d.dochallengeGame }).then(function (r) { if (r) openMatch(r.match); }); return; }
+    if (d.dochallenge) { closeSheet(); act('challenge', { who: d.dochallenge, game: d.g }).then(function (r) { if (r) openMatch(r.match); }); return; }
+    if (d.fmenu) return openSheet({ kind: 'fmenu', who: d.fmenu });
+
+    // radar
+    if (d.locon) { locate().then(function (c) { return act('loc', { lat: c.lat, lng: c.lng, radius: store('sb_radius') || 15 }); }).then(function () { boards = {}; }).catch(function (e) { toast(e.message); }); return; }
+    if (d.locoff) { act('locoff'); boards = {}; return; }
+
+    // friends
+    if (d.befriend) { act('befriend', { who: d.befriend }).then(function (r) { if (r && M) refreshMatch(); }); return; }
+    if (d.ignore) return act('ignore', { who: d.ignore });
+    if (d.unfriend) { closeSheet(); return act('unfriend', { who: d.unfriend }); }
+    if (d.block) { closeSheet(); act('block', { who: d.block }).then(function (r) { if (r) { toast('Blocked. You will not see each other again.'); if (M) closeMatch(); } }); return; }
+    if (d.report) { closeSheet(); act('report', { who: d.report }).then(function (r) { if (r) { toast('Reported and blocked. Thank you.'); if (M) closeMatch(); } }); return; }
+
+    // inbox + match
+    if (d.open) return openMatch(d.open);
+    if (d.closematch) return closeMatch();
+    if (d.begin) { M.started = true; M.phase = 'answer'; startTimer(); return renderMatch(); }
+    if (d.ans !== undefined && M && (M.phase === 'answer' || M.phase === 'guess')) return answerRound(+d.ans);
+    if (d.nextround) return nextRound();
+    if (d.decline) { act('decline', { match: d.decline }).then(function () { closeMatch(); }); return; }
+    if (d.cancelmatch) { act('cancel', { match: d.cancelmatch }).then(function () { closeMatch(); }); return; }
+    if (d.react) { act('react', { match: M.id, key: d.react }); return; }
+    if (d.rematch) { act('rematch', { match: M.id, game: d.rematch }).then(function (r) { if (r) openMatch(r.match); }); return; }
+    if (d.rematchother) return openSheet({ kind: 'rematchpick' });
+    if (d.rematchgame) { closeSheet(); act('rematch', { match: M.id, game: d.rematchgame }).then(function (r) { if (r) openMatch(r.match); }); return; }
+
+    // daily
+    if (d.dailystart) return openDaily(false);
+    if (d.dailyreview) return openDaily(true);
+    if (d.dailygo) { D.phase = 'play'; D.i = 0; D.answers = []; D.t0 = performance.now(); timer = { end: D.t0 + 20000, total: 20000 }; return renderDaily(); }
+    if (d.dans !== undefined && D && D.phase === 'play') return dailyAnswer(+d.dans);
+    if (d.closedaily) return closeDaily();
+
+    // boards, sharing
+    if (d.board) { var kb = d.board.split(':'); boardScope[kb[0]] = kb[1]; lastHTML = ''; return render(); }
+    if (d.share) return share(d.share, d.sharetext || '');
+    if (d.copy) return copy(d.copy);
+    if (d.sharecard) return shareCard();
+    if (d.badge) { var bi = S.badgeInfo[d.badge]; return toast(bi[0] + ' ' + bi[1] + ': ' + bi[2] + (S.me.badges.indexOf(d.badge) >= 0 ? ' (earned)' : '')); }
   });
 
-  renderWelcome();
+  // ---------- start ----------
+  if (store('sb_player') && store('sb_ok')) {
+    app.innerHTML = '<div class="spinner" style="margin-top:35vh"></div>';
+    join().catch(function () { store('sb_player', null); renderWelcome(); });
+  } else renderWelcome();
 })();
 </script>
 </body>
