@@ -89,6 +89,7 @@ textarea { min-height: 120px; resize: vertical; }
 .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; counter-reset: s; }
 .steps li { counter-increment: s; display: flex; gap: 12px; align-items: baseline; }
 .steps li::before { content: counter(s); font-family: var(--display); font-size: 22px; color: var(--coral); width: 18px; flex: none; }
+.homebtn { background: none; border: 0; padding: 0; text-align: start; color: var(--ink); cursor: pointer; }
 .langbtn { background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 3px 10px; font-weight: 800; font-size: 14px; }
 
 /* game tiles */
@@ -385,7 +386,8 @@ input[type=range] { width: 100%; accent-color: var(--coral); height: 28px; margi
       '<p class="foot"><button id="contactw">' + L('Contact us', 'تواصل معنا') + '</button></p>';
     app.innerHTML = h;
     var $ = function (id) { return document.getElementById(id); };
-    app.querySelector('[data-lang]').onclick = function () { setLang(this.dataset.lang); renderWelcome(); };
+    app.querySelector('h1').style.cursor = 'pointer';
+    app.querySelector('h1').onclick = goHome;
     $('contactw').onclick = function () { openContact(); };
     if ($('go')) $('go').onclick = function () { start(); };
     if ($('tologin')) $('tologin').onclick = function () { welcomeMode = 'login'; welcomeError = ''; renderWelcome(); };
@@ -416,7 +418,25 @@ input[type=range] { width: 100%; accent-color: var(--coral); height: 28px; margi
   }
   function setLang(l) {
     lang = l; store('sb_lang', l); applyLang(); boards = {}; areaData = null; lastHTML = '';
-    if (me && S) act('lang', { lang: l });
+    var done = me && S ? act('lang', { lang: l }) : Promise.resolve();
+    // the server sends questions and words in the player's language, so reload what is open
+    return done.then(function () {
+      if (M) { M.started = true; refreshMatch(); }
+      else if (D) { if (D.phase === 'review') openDaily(true); else renderDaily(); }
+      else if (H) { H.sig = ''; renderHour(); }
+      else if (P) renderParty();
+      else if (C) renderContact();
+      else if (O) renderOverlay();
+      if (sheet) renderSheet();
+      if (me && S) render(); else if (!me) renderWelcome();
+    });
+  }
+  function goHome() {
+    closeSheet();
+    if (M || D || H || P || C || O) closeOverlay();
+    editing = false; setupForm = null; tab = 'play'; lastHTML = '';
+    if (me && S) render(); else { welcomeMode = 'start'; renderWelcome(); }
+    window.scrollTo(0, 0);
   }
 
   // ---------- profile setup ----------
@@ -472,7 +492,7 @@ input[type=range] { width: 100%; accent-color: var(--coral); height: 28px; margi
   }
   function headerHTML() {
     var m = S.me;
-    return '<header class="row"><h2 class="grow brand" style="font-size:26px">' + L('Same Brain', 'نفس المخ') + '<span class="q">?</span></h2>' +
+    return '<header class="row"><button class="grow brand homebtn" data-home="1" aria-label="' + L('Home', 'الرئيسية') + '"><h2 style="font-size:26px">' + L('Same Brain', 'نفس المخ') + '<span class="q">?</span></h2></button>' + langButton() +
       (m.streak ? '<span class="pill" title="' + L('Days in a row', 'أيام ورا بعض') + '">🔥 ' + m.streak + '</span>' : '') +
       '<span class="pill">' + L('Lv', 'مستوى') + ' ' + m.level + '</span>' + blob(m) + '</header>';
   }
@@ -741,7 +761,7 @@ input[type=range] { width: 100%; accent-color: var(--coral); height: 28px; margi
   // ---------- overlays ----------
   function showOverlay() { playEl.hidden = false; document.body.style.overflow = 'hidden'; }
   function closeOverlay() { M = null; D = null; H = null; P = null; C = null; O = null; playEl.hidden = true; playEl.innerHTML = ''; document.body.style.overflow = ''; lastHTML = ''; if (S) render(); }
-  function backBtn(attr, title) { return '<div class="row"><button class="link" ' + (attr || 'data-closeov="1"') + '>' + L('← Back', 'رجوع →') + '</button><span class="grow center name">' + title + '</span><span style="width:52px"></span></div>'; }
+  function backBtn(attr, title) { return '<div class="row"><button class="link" ' + (attr || 'data-closeov="1"') + '>' + L('← Back', 'رجوع →') + '</button><button class="grow center name homebtn" style="text-align:center" data-home="1">' + title + '</button>' + langButton() + '</div>'; }
 
   // ----- match -----
   function openMatch(id) {
@@ -1192,13 +1212,14 @@ input[type=range] { width: 100%; accent-color: var(--coral); height: 28px; margi
   // ---------- clicks ----------
   document.addEventListener('click', function (ev) {
     var t = ev.target.closest('button, [data-bg]');
+    if (t && t.dataset.lang) { ev.preventDefault(); setLang(t.dataset.lang); return; }
+    if (t && t.dataset.home) { goHome(); return; }
     if (!t || !me || !S) return;
     if (t.dataset.bg !== undefined && ev.target !== t) return;
     var d = t.dataset;
     if (d.bg || d.close) return closeSheet();
     if (d.closeov) return closeOverlay();
     if (d.tab) { tab = d.tab; lastHTML = ''; render(); window.scrollTo(0, 0); return; }
-    if (d.lang) { setLang(d.lang); lastHTML = ''; return render(); }
 
     // setup
     if (d.sname) { setupForm.name = d.sname; lastHTML = ''; return render(); }
