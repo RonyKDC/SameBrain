@@ -1,62 +1,44 @@
 # Same Brain?
 
-Meet people nearby through a five question quiz. Version 0.2 (test build).
+Free mind games with friends, people nearby, or anyone. Version 0.3.
 
 ## What is in this version
 
-- Anonymous play with a random nickname, after an 18+ confirmation
-- Short profile: age range, what you are here for, three interests
-- Radar of people online within your radius (1 to 50 km), rough distance only
-- Five question game with a match score, reactions and rematch
-- "Keep talking": a private chat opens only if both players say yes
-- Timed chat for new matches, then "Add friend" (again only if both say yes)
-- Chat filter: numbers, links, emails, social accounts and explicit words are blocked
-- Friends list with chat that has no time limit
-- Daily five questions answered alone, used to suggest nearby people who think like you
-- Waves for suggested people who are offline
-- Phone sign up in TEST MODE (no SMS is sent, the code is shown on screen)
-- Plans as a TEST SWITCH (no payment): Free 3 min / 1 friend, Plus $3 10 min / 5 friends,
-  Unlimited $8. When two people chat, the longer plan covers both.
+- Four games, five rounds each, played in turns (no need to be online together):
+  Same Brain (think alike), Guess Me (read their mind), Mind Meld (pick the same word),
+  Brain Sprint (quick puzzles, fastest wins)
+- Daily Brain: five puzzles a day, same for everyone, with leaderboards
+- Opponents: anyone, someone in your country, someone nearby (radar), a friend,
+  a challenge link (WhatsApp etc.), or a practice bot when nobody is free
+- Radar with radius 1 to 100 km; location is optional and only used for the radar
+- Friends: both players must tap Add friend after a game
+- Ready-made reactions only, no free chat
+- Levels, day streaks, ten badges, brain type with a shareable image card
+- Leaderboards: friends, nearby, country, world
+- Recovery code to continue on another phone (no phone number or email needed)
 - Block and report
 - Activity page at /admin
-- robots.txt, sitemap.xml and page descriptions for search engines
-
-Not in yet: photos, real SMS, real payments, a database.
+- Data saved in a Postgres database (or a local file when testing)
 
 ## Settings (environment variables)
 
 | Name | What it does |
 |---|---|
-| `ADMIN_KEY` | Password for the activity page. Open `/admin?key=YOUR_KEY`. Without it the page is off. |
-| `GOOGLE_VERIFY` | The code from Google Search Console's "HTML tag" method, to prove you own the site. |
-| `DATA_FILE` | Where the state file is saved. Default `data/state.json`. |
-
-On Render: open the service, go to Environment, add the variable, save.
+| `DATABASE_URL` | Postgres connection string (from Neon). Without it, data goes to `data/state.json`, which Render's free plan wipes on every restart. |
+| `ADMIN_KEY` | Password for the activity page: `/admin?key=YOUR_KEY`. |
+| `GOOGLE_VERIFY` | Google Search Console "HTML tag" code. |
 
 ## Try it on your computer
 
+    npm install
     node server.js
 
-Open http://localhost:3000/?demo in two browser tabs. `?demo` skips the location
-prompt, pretends you are in Beirut, and treats each tab as a separate person.
-To see the activity page locally, start it with a key:
-
-    set ADMIN_KEY=test123 && node server.js      (Windows Command Prompt)
-
-then open http://localhost:3000/admin?key=test123
-
-## Limits of this test build
-
-- Data is kept in memory and saved to a file every 30 seconds. Render's free plan has
-  no permanent disk, so players, friends and activity numbers reset whenever the
-  service restarts, redeploys, or wakes up after sleeping.
-- The free Render service sleeps after 15 minutes without visitors and takes about
-  a minute to wake up.
-- One server process, sized for dozens of people, not thousands.
-- Positions are rounded to about 100 m on the server and never sent to other people.
+Open http://localhost:3000/?demo in two different browsers (or one normal and one
+private window). `?demo` pretends you are in Beirut for the radar.
 
 ## Files
 
-- `server.js` the server: matching by distance, games, chats, friends, activity page
-- `questions.json` the question bank, edit freely
+- `server.js` the server: players, games, matching, friends, saving, activity page
+- `games.js` game rules, Mind Meld categories, puzzle generator
+- `questions.json` questions for Same Brain and Guess Me, edit freely
 - `public/index.html` the whole app screen
