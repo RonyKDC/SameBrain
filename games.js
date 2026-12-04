@@ -1,48 +1,32 @@
-// Game content and rules for Same Brain? Shared by the server only.
+// Game rules and round building for Same Brain?. Every round is stored in both languages.
 'use strict';
 const QUESTIONS = require('./questions.json');
+const { MELD } = require('./content');
 
 const ROUNDS = 5;
 
 const GAMES = {
-  same: { key: 'same', name: 'Same Brain', emoji: '🧠', secs: 15, coop: true,
-    blurb: 'Answer the same silly questions. See how alike you think.' },
-  guess: { key: 'guess', name: 'Guess Me', emoji: '🔮', secs: 20, coop: false,
-    blurb: 'Answer for yourself, then guess their answer. Who reads minds better?' },
-  meld: { key: 'meld', name: 'Mind Meld', emoji: '🪢', secs: 15, coop: true,
-    blurb: 'Same category, twelve words. Pick the one they will pick.' },
-  sprint: { key: 'sprint', name: 'Brain Sprint', emoji: '⚡', secs: 20, coop: false,
-    blurb: 'Five quick puzzles. Most right answers wins, speed breaks ties.' }
+  same: { key: 'same', emoji: '🧠', secs: 15, coop: true, premium: false,
+    name: { en: 'Same Brain', ar: 'نفس المخ' },
+    blurb: { en: 'Answer the same silly questions. See how alike you think.', ar: 'جاوبوا على نفس الأسئلة وشوفوا قدّيش بتفكّروا متل بعض.' } },
+  sprint: { key: 'sprint', emoji: '⚡', secs: 20, coop: false, premium: false,
+    name: { en: 'Brain Sprint', ar: 'سباق المخ' },
+    blurb: { en: 'Five quick puzzles. Most right answers wins, speed breaks ties.', ar: 'خمس ألغاز سريعة. الأكتر صح بيربح، والأسرع إذا تعادلتوا.' } },
+  meld: { key: 'meld', emoji: '🪢', secs: 15, coop: true, premium: false,
+    name: { en: 'Mind Meld', ar: 'توارد أفكار' },
+    blurb: { en: 'Same category, twelve words. Pick the one they will pick.', ar: 'نفس الفئة و١٢ كلمة. اختار الكلمة يلّي رح يختارها.' } },
+  guess: { key: 'guess', emoji: '🔮', secs: 20, coop: false, premium: true,
+    name: { en: 'Guess Me', ar: 'حزّرني' },
+    blurb: { en: 'Answer for yourself, then guess their answer. Who reads minds better?', ar: 'جاوب عن حالك وبعدين حزّر جوابو. مين بيقرا الأفكار أحسن؟' } }
 };
+// Party game played on one phone; not a two-player match, but locked the same way.
+const PARTY = { key: 'party', emoji: '🎭', premium: true, name: { en: 'Shou Hayda?!', ar: 'شو هيدا؟!' },
+  blurb: { en: 'Charades for your living room: act, describe, draw. Two teams, one phone.', ar: 'تمثيل وشرح ورسم بالسهرة. فريقين وتلفون واحد.' } };
 
-// Most of these are tuned so that there is an "obvious" pick and a few sneaky ones.
-const MELD = [
-  ['A fruit', ['Apple', 'Banana', 'Mango', 'Orange', 'Strawberry', 'Grapes', 'Watermelon', 'Pineapple', 'Cherry', 'Peach', 'Lemon', 'Kiwi']],
-  ['A colour', ['Red', 'Blue', 'Green', 'Yellow', 'Black', 'White', 'Purple', 'Orange', 'Pink', 'Grey', 'Brown', 'Gold']],
-  ['An animal at the zoo', ['Lion', 'Elephant', 'Giraffe', 'Monkey', 'Tiger', 'Zebra', 'Penguin', 'Bear', 'Hippo', 'Panda', 'Crocodile', 'Flamingo']],
-  ['A Lebanese dish', ['Tabbouleh', 'Hummus', 'Falafel', 'Shawarma', 'Manakish', 'Kibbeh', 'Fattoush', 'Knafeh', 'Mloukhieh', 'Mujaddara', 'Baba ghanoush', 'Fatteh']],
-  ['A sport', ['Football', 'Basketball', 'Tennis', 'Swimming', 'Running', 'Volleyball', 'Boxing', 'Golf', 'Cycling', 'Skiing', 'Padel', 'Formula 1']],
-  ['A city', ['Paris', 'London', 'New York', 'Dubai', 'Beirut', 'Rome', 'Tokyo', 'Istanbul', 'Barcelona', 'Cairo', 'Amman', 'Los Angeles']],
-  ['Something in the kitchen', ['Fridge', 'Oven', 'Knife', 'Spoon', 'Kettle', 'Pan', 'Plate', 'Microwave', 'Sink', 'Cup', 'Toaster', 'Blender']],
-  ['A pizza topping', ['Cheese', 'Pepperoni', 'Mushrooms', 'Olives', 'Peppers', 'Onion', 'Pineapple', 'Ham', 'Tomato', 'Chicken', 'Corn', 'Tuna']],
-  ['Something at the beach', ['Sand', 'Sun', 'Waves', 'Umbrella', 'Towel', 'Ice cream', 'Shells', 'Sunscreen', 'Volleyball', 'Seagull', 'Sandcastle', 'Flip flops']],
-  ['A job', ['Doctor', 'Teacher', 'Engineer', 'Chef', 'Pilot', 'Lawyer', 'Nurse', 'Police officer', 'Farmer', 'Artist', 'Driver', 'Programmer']],
-  ['Something you take on holiday', ['Passport', 'Phone', 'Sunglasses', 'Charger', 'Camera', 'Swimsuit', 'Toothbrush', 'Book', 'Hat', 'Snacks', 'Headphones', 'Wallet']],
-  ['A drink', ['Water', 'Coffee', 'Tea', 'Orange juice', 'Cola', 'Lemonade', 'Milk', 'Hot chocolate', 'Smoothie', 'Ayran', 'Jallab', 'Mint lemonade']],
-  ['A musical instrument', ['Guitar', 'Piano', 'Drums', 'Violin', 'Flute', 'Oud', 'Trumpet', 'Saxophone', 'Harp', 'Darbuka', 'Cello', 'Harmonica']],
-  ['Something with wheels', ['Car', 'Bicycle', 'Bus', 'Skateboard', 'Train', 'Truck', 'Motorbike', 'Scooter', 'Shopping cart', 'Wheelchair', 'Pram', 'Tractor']],
-  ['Something cold', ['Ice', 'Snow', 'Ice cream', 'Fridge', 'Winter', 'Penguin', 'Freezer', 'Iceberg', 'Cold drink', 'Polar bear', 'Mountain', 'Air conditioning']],
-  ['A breakfast food', ['Eggs', 'Bread', 'Cheese', 'Labneh', 'Pancakes', 'Croissant', 'Cereal', 'Olives', 'Foul', 'Zaatar', 'Toast', 'Yoghurt']],
-  ['Something in the sky', ['Sun', 'Moon', 'Clouds', 'Stars', 'Bird', 'Plane', 'Rainbow', 'Kite', 'Helicopter', 'Lightning', 'Balloon', 'Drone']],
-  ['A board or card game', ['Chess', 'Cards', 'Monopoly', 'Backgammon', 'Uno', 'Scrabble', 'Ludo', 'Dominoes', 'Tarneeb', 'Jenga', 'Checkers', 'Cluedo']],
-  ['Something at a wedding', ['Cake', 'Dress', 'Rings', 'Dancing', 'Flowers', 'Music', 'Photos', 'Dabke', 'Speeches', 'Fireworks', 'Champagne', 'Tears']],
-  ['A superpower', ['Flying', 'Invisibility', 'Teleporting', 'Super strength', 'Mind reading', 'Time travel', 'Healing', 'Super speed', 'X-ray vision', 'Talking to animals', 'Breathing underwater', 'Shape shifting']],
-  ['Something in your bag', ['Phone', 'Keys', 'Wallet', 'Tissues', 'Charger', 'Gum', 'Pen', 'Sunglasses', 'Water bottle', 'Headphones', 'Lip balm', 'Receipts']],
-  ['A planet or space thing', ['Earth', 'Mars', 'Moon', 'Sun', 'Jupiter', 'Saturn', 'Venus', 'Black hole', 'Comet', 'Galaxy', 'Asteroid', 'Neptune']],
-  ['Something scary', ['Spiders', 'Snakes', 'Heights', 'The dark', 'Clowns', 'Ghosts', 'Exams', 'Dentist', 'Sharks', 'Public speaking', 'Monday', 'Low battery']],
-  ['A dessert', ['Ice cream', 'Chocolate cake', 'Knafeh', 'Baklava', 'Cheesecake', 'Cookies', 'Tiramisu', 'Brownie', 'Muhallabieh', 'Donut', 'Crepe', 'Fruit salad']],
-  ['Something green', ['Grass', 'Tree', 'Frog', 'Leaf', 'Cucumber', 'Lime', 'Broccoli', 'Money', 'Traffic light', 'Avocado', 'Parsley', 'Cactus']]
-];
+const KINDS = {
+  math: { en: 'Quick maths', ar: 'حساب سريع' }, next: { en: 'What comes next?', ar: 'شو بيجي بعدها؟' }, odd: { en: 'Odd one out', ar: 'مين مش من الجماعة؟' },
+  big: { en: 'Biggest number', ar: 'أكبر رقم' }, count: { en: 'Quick count', ar: 'عدّ سريع' }, crowd: { en: 'Think like the crowd', ar: 'فكّر متل الأكترية' }
+};
 
 // ---------- seeded random ----------
 function rng(seed) {
@@ -57,7 +41,7 @@ function shuffle(r, arr) {
 }
 function pickN(r, n, max) {
   const out = [];
-  while (out.length < n) { const i = Math.floor(r() * max); if (!out.includes(i)) out.push(i); }
+  while (out.length < Math.min(n, max)) { const i = Math.floor(r() * max); if (!out.includes(i)) out.push(i); }
   return out;
 }
 function seedFrom(str) {
@@ -65,6 +49,7 @@ function seedFrom(str) {
   for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
   return h >>> 0;
 }
+const both = (s) => ({ en: s, ar: s });
 
 // ---------- sprint puzzles ----------
 function numOptions(r, answer, spread) {
@@ -78,70 +63,57 @@ function numOptions(r, answer, spread) {
   while (set.size < 4) set.add(answer + spread + k++);
   return shuffle(r, [...set]);
 }
-
 const ODD_SETS = [
-  ['🍎', '🍌', '🍇', '🍓', '🍍', '🥝', '🍒', '🍑'],
-  ['🚗', '🚌', '🚲', '🚂', '🛵', '🚚', '🚜', '✈️'],
-  ['🐶', '🐱', '🐭', '🐰', '🦊', '🐻', '🐼', '🐨'],
-  ['⚽', '🏀', '🎾', '🏐', '🏈', '⚾', '🎱', '🏓'],
-  ['🎸', '🎹', '🥁', '🎺', '🎻', '🪗', '🎷', '🪕'],
-  ['🌧️', '☀️', '⛈️', '❄️', '🌈', '🌪️', '🌤️', '🌫️'],
+  ['🍎', '🍌', '🍇', '🍓', '🍍', '🥝', '🍒', '🍑'], ['🚗', '🚌', '🚲', '🚂', '🛵', '🚚', '🚜', '✈️'], ['🐶', '🐱', '🐭', '🐰', '🦊', '🐻', '🐼', '🐨'],
+  ['⚽', '🏀', '🎾', '🏐', '🏈', '⚾', '🎱', '🏓'], ['🎸', '🎹', '🥁', '🎺', '🎻', '🪗', '🎷', '🪕'], ['🌧️', '☀️', '⛈️', '❄️', '🌈', '🌪️', '🌤️', '🌫️'],
   ['🥕', '🥦', '🌽', '🥒', '🍆', '🧅', '🥔', '🫑']
 ];
-const ODD_NAMES = ['fruit', 'vehicles', 'animals', 'balls', 'instruments', 'weather', 'vegetables'];
 const COUNT_ITEMS = ['🐟', '⭐', '🍩', '🎈', '🦆', '🌵'];
+const AR_DIGITS = (s) => String(s);
 
 function sprintPuzzle(r) {
   const type = ri(r, 0, 4);
-  if (type === 0) { // arithmetic
+  const out = (kind, en, ar, opts, answer, extra) => Object.assign({ kind, t: { en, ar }, o: both(opts.map(String)), answer }, extra || {});
+  if (type === 0) {
     const op = ri(r, 0, 2);
     let a, b, ans, text;
     if (op === 0) { a = ri(r, 12, 79); b = ri(r, 11, 59); ans = a + b; text = a + ' + ' + b; }
     else if (op === 1) { a = ri(r, 40, 120); b = ri(r, 11, a - 5); ans = a - b; text = a + ' − ' + b; }
     else { a = ri(r, 3, 12); b = ri(r, 4, 13); ans = a * b; text = a + ' × ' + b; }
     const opts = numOptions(r, ans, op === 2 ? 8 : 10);
-    return { kind: 'Quick maths', text: text + ' = ?', options: opts.map(String), answer: opts.indexOf(ans) };
+    return out('math', text + ' = ?', text + ' = ؟', opts, opts.indexOf(ans));
   }
-  if (type === 1) { // sequence
+  if (type === 1) {
     const kind = ri(r, 0, 3);
     let seq, next;
     if (kind === 0) { const s = ri(r, 2, 20), d = ri(r, 3, 12); seq = [0, 1, 2, 3].map((i) => s + i * d); next = s + 4 * d; }
     else if (kind === 1) { const s = ri(r, 1, 4), m = ri(r, 2, 3); seq = [0, 1, 2, 3].map((i) => s * Math.pow(m, i)); next = s * Math.pow(m, 4); }
     else if (kind === 2) { const s = ri(r, 1, 5); seq = [0, 1, 2, 3].map((i) => (s + i) * (s + i)); next = (s + 4) * (s + 4); }
-    else { // alternating "+b" then "×2"
-      const a = ri(r, 1, 4), b = ri(r, 2, 5);
-      seq = [a]; let v = a;
-      for (let i = 0; i < 3; i++) { v = i % 2 === 0 ? v + b : v * 2; seq.push(v); }
-      next = v * 2;
-    }
+    else { const a = ri(r, 1, 4), b = ri(r, 2, 5); seq = [a]; let v = a; for (let i = 0; i < 3; i++) { v = i % 2 === 0 ? v + b : v * 2; seq.push(v); } next = v * 2; }
     const opts = numOptions(r, next, Math.max(4, Math.round(next * 0.15)));
-    return { kind: 'What comes next?', text: seq.join(', ') + ', ?', options: opts.map(String), answer: opts.indexOf(next) };
+    return out('next', seq.join(', ') + ', ?', seq.join('، ') + '، ؟', opts, opts.indexOf(next));
   }
-  if (type === 2) { // odd one out
+  if (type === 2) {
     const g = ri(r, 0, ODD_SETS.length - 1);
     let o = ri(r, 0, ODD_SETS.length - 1);
     if (o === g) o = (o + 1) % ODD_SETS.length;
     const three = pickN(r, 3, ODD_SETS[g].length).map((i) => ODD_SETS[g][i]);
     const odd = ODD_SETS[o][ri(r, 0, ODD_SETS[o].length - 1)];
     const opts = shuffle(r, three.concat([odd]));
-    return { kind: 'Odd one out', text: 'Which one is not like the others?', options: opts, answer: opts.indexOf(odd), big: true, hint: ODD_NAMES[g] };
+    return out('odd', 'Which one is not like the others?', 'مين مش متل الباقيين؟', opts, opts.indexOf(odd), { big: true });
   }
-  if (type === 3) { // biggest value
+  if (type === 3) {
     const make = [
       () => { const d = ri(r, 2, 9), n = ri(r, 1, d - 1); return [n + '/' + d, n / d]; },
       () => { const p = ri(r, 5, 95); return [p + '%', p / 100]; },
-      () => { const v = ri(r, 5, 95) / 100; return [String(v).replace(/^0/, '0'), v]; }
+      () => { const v = ri(r, 5, 95) / 100; return [String(v), v]; }
     ];
     let items, guard = 0;
-    do {
-      items = [0, 1, 2, 3].map(() => make[ri(r, 0, 2)]());
-      guard++;
-    } while (guard < 30 && (new Set(items.map((x) => x[1].toFixed(4))).size < 4));
+    do { items = [0, 1, 2, 3].map(() => make[ri(r, 0, 2)]()); guard++; } while (guard < 30 && new Set(items.map((x) => x[1].toFixed(4))).size < 4);
     let best = 0;
     items.forEach((x, i) => { if (x[1] > items[best][1]) best = i; });
-    return { kind: 'Biggest number', text: 'Which one is the biggest?', options: items.map((x) => x[0]), answer: best };
+    return out('big', 'Which one is the biggest?', 'أي واحد هو الأكبر؟', items.map((x) => x[0]), best);
   }
-  // count
   const target = COUNT_ITEMS[ri(r, 0, COUNT_ITEMS.length - 1)];
   const n = ri(r, 4, 9);
   const others = COUNT_ITEMS.filter((x) => x !== target);
@@ -150,55 +122,70 @@ function sprintPuzzle(r) {
   const fillers = ri(r, 6, 10);
   for (let i = 0; i < fillers; i++) row.push(others[ri(r, 0, others.length - 1)]);
   const opts = numOptions(r, n, 2);
-  return { kind: 'Quick count', text: 'How many ' + target + ' ?', show: shuffle(r, row).join(''), options: opts.map(String), answer: opts.indexOf(n) };
+  return out('count', 'How many ' + target + ' ?', 'كم ' + target + ' في؟', opts, opts.indexOf(n), { show: shuffle(r, row).join('') });
 }
 
-// ---------- building a match's content ----------
-function buildRounds(game, seed) {
+// ---------- rounds ----------
+function questionRound(q, qid) {
+  return { qid, t: { en: q.q, ar: q.qa || q.q }, o: { en: q.o, ar: q.oa || q.o }, by: q.by || null };
+}
+// extra: approved player questions, same shape as questions.json plus "by".
+function buildRounds(game, seed, extra) {
   const r = rng(seed);
   if (game === 'same' || game === 'guess') {
-    return pickN(r, ROUNDS, QUESTIONS.length).map((i) => ({ text: QUESTIONS[i].q, options: QUESTIONS[i].o, qid: i }));
+    const pool = QUESTIONS.map((q, i) => [q, i]).concat((extra || []).map((q) => [q, 'u' + q.id]));
+    return pickN(r, ROUNDS, pool.length).map((i) => questionRound(pool[i][0], pool[i][1]));
   }
   if (game === 'meld') {
-    return pickN(r, ROUNDS, MELD.length).map((i) => ({ text: MELD[i][0], options: shuffle(r, MELD[i][1]) }));
+    return pickN(r, ROUNDS, MELD.length).map((i) => {
+      const order = shuffle(r, MELD[i][1].map((_, k) => k));
+      return { mid: i, t: { en: MELD[i][0], ar: MELD[i][2] }, o: { en: order.map((k) => MELD[i][1][k]), ar: order.map((k) => MELD[i][3][k]) } };
+    });
   }
   const out = [];
   for (let i = 0; i < ROUNDS; i++) out.push(sprintPuzzle(r));
   return out;
 }
-
 function dailyRounds(day) {
   const r = rng(seedFrom('daily-brain-' + day));
   const out = [];
   for (let i = 0; i < ROUNDS; i++) out.push(sprintPuzzle(r));
   return out;
 }
+// Brain Hour: ten rounds, crowd questions and puzzles taking turns.
+function hourRounds(key, extra) {
+  const r = rng(seedFrom('brain-hour-' + key));
+  const pool = QUESTIONS.map((q, i) => [q, i]).concat((extra || []).map((q) => [q, 'u' + q.id]));
+  const qs = pickN(r, 5, pool.length);
+  const out = [];
+  for (let i = 0; i < 10; i++) {
+    if (i % 2 === 0) out.push(Object.assign(questionRound(pool[qs[i / 2]][0], pool[qs[i / 2]][1]), { kind: 'crowd' }));
+    else out.push(sprintPuzzle(r));
+  }
+  return out;
+}
 
-// What a bot "answers" for one round.
 function botTurn(game, round) {
-  const n = round.options.length;
+  const n = round.o.en.length;
   const t = 2500 + Math.floor(Math.random() * 6000);
   if (game === 'sprint') {
-    const right = Math.random() < 0.65;
     let c = round.answer;
-    if (!right) c = (round.answer + 1 + Math.floor(Math.random() * (n - 1))) % n;
+    if (Math.random() >= 0.65) c = (round.answer + 1 + Math.floor(Math.random() * (n - 1))) % n;
     return { choice: c, ms: t };
-  }
-  if (game === 'meld') { // bots lean towards the obvious first words of the original list
-    const obvious = Math.random() < 0.5;
-    return { choice: Math.floor(Math.random() * n), ms: t, obvious };
   }
   if (game === 'guess') return { choice: Math.floor(Math.random() * n), guess: Math.floor(Math.random() * n), ms: t };
   return { choice: Math.floor(Math.random() * n), ms: t };
 }
 
-// Strip what a player must not see before answering (the right answer of a puzzle).
-function publicRound(game, round) {
-  const out = { text: round.text, options: round.options };
-  if (round.kind) out.kind = round.kind;
+const L = (obj, lang) => (obj ? obj[lang] || obj.en : '');
+// What a player may see before answering (no right answer).
+function publicRound(round, lang) {
+  const out = { text: L(round.t, lang), options: L(round.o, lang) };
+  if (round.kind) out.kind = L(KINDS[round.kind], lang);
   if (round.show) out.show = round.show;
   if (round.big) out.big = true;
+  if (round.by) out.by = round.by;
   return out;
 }
 
-module.exports = { ROUNDS, GAMES, buildRounds, dailyRounds, botTurn, publicRound, seedFrom, MELD };
+module.exports = { ROUNDS, GAMES, PARTY, KINDS, buildRounds, dailyRounds, hourRounds, botTurn, publicRound, seedFrom, L, QUESTIONS };
